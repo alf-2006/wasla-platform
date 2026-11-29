@@ -1,0 +1,112 @@
+@layer components {
+  .wasla-overflow-menu {
+    position: fixed;
+    z-index: var(--z-toast);
+    display: grid;
+    gap: 2px;
+    overflow-y: auto;
+    padding: 6px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    background: var(--popover);
+    color: var(--popover-foreground);
+    box-shadow: var(--shadow-lg);
+    animation: wasla-menu-in 140ms var(--ease-standard);
+  }
+  .wasla-menu-item {
+    display: flex;
+    min-block-size: 44px;
+    inline-size: 100%;
+    align-items: center;
+    gap: 10px;
+    border: 0;
+    border-radius: var(--radius-xs);
+    background: transparent;
+    color: var(--popover-foreground);
+    padding: 8px 10px;
+    text-align: start;
+    font-size: 0.875rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background-color 140ms var(--ease-standard), color 140ms var(--ease-standard);
+  }
+  .wasla-menu-item:hover,
+  .wasla-menu-item:focus-visible { background: var(--accent); color: var(--accent-foreground); }
+  .wasla-menu-item-danger { color: var(--destructive); }
+  .wasla-menu-item-danger:hover,
+  .wasla-menu-item-danger:focus-visible { background: color-mix(in srgb, var(--destructive) 12%, var(--popover)); color: var(--destructive); }
+  .wasla-menu-item-disabled { cursor: not-allowed; opacity: 0.48; }
+  .wasla-menu-item-icon { display: grid; min-inline-size: 20px; place-items: center; flex-shrink: 0; }
+  .wasla-menu-separator { block-size: 1px; margin: 4px 6px; background: var(--border); }
+
+  .wasla-tooltip {
+    position: fixed;
+    z-index: var(--z-toast);
+    transform: translateY(-100%);
+    max-inline-size: 260px;
+    padding: 8px 10px;
+    border: 1px solid color-mix(in srgb, var(--primary) 24%, var(--border));
+    border-radius: var(--radius-xs);
+    background: var(--inverse);
+    color: var(--inverse-foreground);
+    box-shadow: var(--shadow-md);
+    font-size: 0.75rem;
+    font-weight: 700;
+    line-height: 1.55;
+    text-align: start;
+    pointer-events: none;
+    animation: wasla-tooltip-in 120ms var(--ease-standard);
+  }
+  .wasla-tooltip-bottom { transform: none; }
+  .wasla-info-tip { display: inline-grid; min-block-size: 44px; min-inline-size: 44px; place-items: center; border: 1px solid var(--border); border-radius: 50%; background: var(--accent); color: var(--primary); cursor: help; }
+  .wasla-info-tip:hover { border-color: var(--primary); background: color-mix(in srgb, var(--primary) 10%, var(--accent)); }
+
+  .wasla-filter-chip { display: inline-flex; min-block-size: 40px; max-inline-size: 100%; align-items: center; gap: 5px; border: 1px solid color-mix(in srgb, var(--primary) 28%, var(--border)); border-radius: var(--radius-full); background: var(--accent); color: var(--accent-foreground); padding-inline-start: 11px; padding-inline-end: 3px; font-size: 0.8125rem; font-weight: 700; }
+  .wasla-filter-chip-remove { display: inline-grid; min-block-size: 40px; min-inline-size: 40px; place-items: center; border: 0; border-radius: 50%; background: transparent; color: currentColor; cursor: pointer; }
+  .wasla-filter-chip-remove:hover, .wasla-filter-chip-remove:focus-visible { background: color-mix(in srgb, var(--primary) 14%, transparent); }
+  .wasla-chip-group-wrap { display: flex; min-inline-size: 0; flex-wrap: wrap; align-items: center; gap: 8px; }
+  .wasla-chip-group { display: flex; min-inline-size: 0; flex-wrap: wrap; align-items: center; gap: 8px; margin: 0; padding: 0; list-style: none; }
+  .wasla-chip-clear { min-block-size: 44px; border: 0; background: transparent; color: var(--link-text); padding: 5px 8px; font-size: 0.8125rem; font-weight: 800; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+
+  .page-header-secondary-mobile { display: none; }
+
+  /* contain: inline-size يمنع مجموع عرض التبويبات من توسيع العمود الحاوي (كان يقص المحتوى على الموبايل) */
+  .wasla-scroll-tabs { position: relative; min-inline-size: 0; max-inline-size: 100%; contain: inline-size; }
+  .wasla-scroll-tabs-scroller { display: flex; min-inline-size: 0; gap: 4px; overflow-x: auto; scrollbar-width: none; scroll-behavior: smooth; }
+  .wasla-scroll-tabs-scroller::-webkit-scrollbar { display: none; }
+  .wasla-scroll-tab { display: inline-flex; min-block-size: 44px; flex: 0 0 auto; align-items: center; gap: 7px; border: 1px solid transparent; border-radius: var(--radius-sm); background: transparent; color: var(--muted-foreground); padding: 8px 13px; font-size: 0.875rem; font-weight: 800; white-space: nowrap; cursor: pointer; transition: background-color 160ms var(--ease-standard), color 160ms var(--ease-standard), border-color 160ms var(--ease-standard); }
+  .wasla-scroll-tab:hover, .wasla-scroll-tab:focus-visible { background: var(--accent); color: var(--accent-foreground); }
+  .wasla-scroll-tab.is-active { border-color: color-mix(in srgb, var(--primary) 28%, var(--border)); background: var(--primary); color: var(--primary-foreground); box-shadow: var(--shadow-xs); }
+  .wasla-tab-count { display: inline-flex; min-block-size: 22px; min-inline-size: 22px; align-items: center; justify-content: center; border-radius: var(--radius-full); background: color-mix(in srgb, currentColor 14%, transparent); padding-inline: 6px; font-family: var(--font-mono); font-size: 0.6875rem; line-height: 1; }
+  .wasla-scroll-tab.is-active .wasla-tab-count { background: rgb(255 255 255 / 0.2); }
+  .wasla-scroll-hint { position: absolute; z-index: 2; top: 2px; display: grid; min-block-size: 40px; min-inline-size: 40px; place-items: center; border: 1px solid var(--border); border-radius: 50%; background: var(--card); color: var(--foreground); box-shadow: var(--shadow-sm); cursor: pointer; }
+  .wasla-scroll-hint-start { inset-inline-start: 0; }
+  .wasla-scroll-hint-end { inset-inline-end: 0; }
+  .wasla-scroll-tabs.has-start-fade .wasla-scroll-tabs-scroller { mask-image: linear-gradient(to right, transparent 0, black 34px, black 100%); }
+  .wasla-scroll-tabs.has-end-fade .wasla-scroll-tabs-scroller { mask-image: linear-gradient(to right, black 0, black calc(100% - 34px), transparent 100%); }
+  [dir='rtl'] .wasla-scroll-tabs.has-start-fade .wasla-scroll-tabs-scroller { mask-image: linear-gradient(to left, transparent 0, black 34px, black 100%); }
+  [dir='rtl'] .wasla-scroll-tabs.has-end-fade .wasla-scroll-tabs-scroller { mask-image: linear-gradient(to left, black 0, black calc(100% - 34px), transparent 100%); }
+
+  .wasla-segmented-control { display: flex; min-inline-size: 0; max-inline-size: 100%; gap: 3px; overflow-x: auto; scrollbar-width: none; border: 1px solid var(--border); border-radius: var(--radius-sm); background: var(--sunken); padding: 4px; }
+  .wasla-segmented-control::-webkit-scrollbar { display: none; }
+  .wasla-segmented-option { display: inline-flex; min-block-size: 40px; min-inline-size: max-content; flex: 0 0 auto; align-items: center; justify-content: center; gap: 7px; border: 1px solid transparent; border-radius: calc(var(--radius-sm) - 3px); background: transparent; color: var(--muted-foreground); padding: 7px 12px; font-size: 0.875rem; font-weight: 800; white-space: nowrap; cursor: pointer; }
+  .wasla-segmented-option:hover, .wasla-segmented-option:focus-visible { color: var(--foreground); }
+  .wasla-segmented-option.is-active { border-color: var(--border); background: var(--card); color: var(--foreground); box-shadow: var(--shadow-xs); }
+  .wasla-segmented-control.is-small .wasla-segmented-option { min-block-size: 36px; padding-block: 5px; font-size: 0.8125rem; }
+  @media (max-width: 639px) { .wasla-segmented-label-mobile-hidden { display: none; } }
+  @media (max-width: 639px) {
+    .page-header-secondary-desktop { display: none; }
+    .page-header-secondary-mobile { display: inline-flex; }
+  }
+
+  @keyframes wasla-menu-in { from { opacity: 0; transform: translateY(-4px) scale(0.98); } to { opacity: 1; transform: translateY(0) scale(1); } }
+  @keyframes wasla-tooltip-in { from { opacity: 0; } to { opacity: 1; } }
+  @media (prefers-reduced-motion: reduce) { .wasla-scroll-tabs-scroller { scroll-behavior: auto; } }
+}
+
+  /* عند فتح مودال: انتقال التوست لأعلى الشاشة فوق طبقة الحوار حتى لا يغطي أزرار الفوتر */
+  body:has([role="dialog"]) .wasla-toast-viewport {
+    z-index: calc(var(--z-modal) + 5);
+    top: calc(env(safe-area-inset-top) + 0.75rem);
+    bottom: auto;
+  }

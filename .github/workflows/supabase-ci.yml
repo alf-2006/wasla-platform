@@ -1,0 +1,82 @@
+name: Supabase DB & Security CI
+
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - 'supabase/**'
+      - 'backend/migrations/**'
+      - 'tests/sql/**'
+      - 'frontend/scripts/run-migrations.mjs'
+      - 'frontend/scripts/security-regression.mjs'
+      - 'docs/DATABASE.md'
+      - '.github/workflows/supabase-ci.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'supabase/**'
+      - 'backend/migrations/**'
+      - 'tests/sql/**'
+      - 'frontend/scripts/run-migrations.mjs'
+      - 'frontend/scripts/security-regression.mjs'
+      - 'docs/DATABASE.md'
+      - '.github/workflows/supabase-ci.yml'
+
+jobs:
+  database-verify:
+    name: Supabase Reset, Lint, pgTAP & Squawk
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Verify migration manifest & security regression guards
+        run: |
+          node frontend/scripts/run-migrations.mjs --check
+          node --test frontend/scripts/security-regression.mjs
+          node --test tests/unit/migrationRunner.test.mjs
+
+      - name: Setup Supabase CLI
+        uses: supabase/setup-cli@v3
+        with:
+          version: latest
+
+      - name: Start local Supabase stack
+        run: supabase start --exclude studio,mailpit,imgproxy,edge-runtime,logflare,vector,supavisor
+
+      - name: Reset database (migrations + seed.sql)
+        run: supabase db reset
+
+      - name: Lint database schema
+        run: supabase db lint --level warning
+
+      - name: Run pgTAP database test suite
+        run: supabase test db
+
+      - name: Generate local TypeScript types (verify clean codegen)
+        run: |
+          supabase gen types typescript --local > /tmp/supabase.types.ts
+          test -s /tmp/supabase.types.ts
+
+      - name: Run Squawk SQL migration linter on new/changed migrations
+        run: |
+          npx --yes squawk-cli@latest \
+            --exclude=prefer-robust-stmts,adding-field-with-default,ban-char-field,require-concurrent-index-creation,ban-drop-column,prefer-bigint-over-int \
+            supabase/migrations/20260101000003_security_hardening_and_fk_indexes.sql \
+            supabase/migrations/20260101000004_normalize_3nf_schema_and_views.sql \
+            supabase/migrations/20260101000005_v4_team_resources.sql \
+            supabase/migrations/20260101000006_v4_polls_and_leave_requests.sql \
+            supabase/migrations/20260101000007_v4_badges_certificates_and_notifications.sql \
+            supabase/migrations/20260101000008_v4_analytics_and_bonus_statement.sql
+
+      - name: Stop local Supabase stack
+        if: always()
+        run: supabase stop --no-backup

@@ -1,0 +1,276 @@
+@layer components {
+  /* شريط الأوفلاين ثابت أعلى الشاشة: نُزيح المحتوى والهيدرات الثابتة تحته بدل تغطيتها. */
+  html[data-connection="offline"] body {
+    padding-block-start: var(--offline-bar-h, 0px);
+  }
+
+  html[data-connection="offline"] .portal-header {
+    inset-block-start: var(--offline-bar-h, 0px);
+  }
+
+  /* مع إزاحة الجسم لأسفل، نطرح ارتفاع الشريط من الشاشات الكاملة حتى لا تظهر مساحة زائدة */
+  html[data-connection="offline"] :is(.app-shell, .app-workspace, .auth-shell) {
+    min-block-size: calc(100dvh - var(--offline-bar-h, 0px));
+  }
+
+  .app-shell {
+    display: flex;
+    min-block-size: 100dvh;
+    background-color: var(--bg);
+    color: var(--foreground);
+  }
+  .app-workspace {
+    display: flex;
+    min-inline-size: 0;
+    min-block-size: 100dvh;
+    flex: 1 1 auto;
+    flex-direction: column;
+  }
+  .app-content {
+    inline-size: 100%;
+    max-inline-size: var(--content-max);
+    flex: 1 1 auto;
+    margin-inline: auto;
+    padding: clamp(16px, 2.2vmin, 28px) 16px calc(var(--bottom-nav-h) + env(safe-area-inset-bottom) + 32px);
+    scroll-margin-block-start: calc(var(--header-h) + env(safe-area-inset-top) + var(--offline-bar-h, 0px) + 12px);
+    outline: none;
+  }
+  .app-header {
+    position: sticky;
+    inset-block-start: var(--offline-bar-h, 0px);
+    z-index: var(--z-sticky);
+    display: flex;
+    min-block-size: calc(var(--header-h) + env(safe-area-inset-top));
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    border-block-end: 1px solid var(--border);
+    background: var(--nav-glass);
+    padding: env(safe-area-inset-top) 16px 0;
+  }
+  .app-header-action {
+    display: grid;
+    inline-size: 44px;
+    block-size: 44px;
+    flex-shrink: 0;
+    place-items: center;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    background: var(--card);
+    color: var(--muted-foreground);
+    cursor: pointer;
+    transition:
+      background-color 180ms var(--ease-standard),
+      border-color 180ms var(--ease-standard),
+      color 180ms var(--ease-standard),
+      box-shadow 180ms var(--ease-standard);
+  }
+  .app-header-action:hover {
+    background: var(--accent);
+    border-color: color-mix(in srgb, var(--primary) 40%, var(--border));
+    color: var(--primary-text);
+  }
+  .dark .app-header-action:hover,
+  [data-theme="dark"] .app-header-action:hover {
+    color: var(--link);
+    box-shadow: var(--shadow-xs);
+  }
+  .app-header-user {
+    display: flex;
+    min-inline-size: 0;
+    align-items: center;
+    gap: 10px;
+    padding: 4px 10px 4px 6px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    background: var(--card);
+  }
+  .app-header-avatar {
+    display: grid;
+    inline-size: 36px;
+    block-size: 36px;
+    flex-shrink: 0;
+    place-items: center;
+    border: 1px solid color-mix(in srgb, var(--primary) 35%, var(--border));
+    border-radius: 50%;
+    background: linear-gradient(
+      135deg,
+      color-mix(in srgb, var(--primary) 20%, var(--accent)),
+      color-mix(in srgb, var(--brand-spark) 20%, var(--accent))
+    );
+    color: var(--primary-text);
+    font-size: 14px;
+    font-weight: 800;
+  }
+  .dark .app-header-avatar,
+  [data-theme="dark"] .app-header-avatar {
+    color: var(--link);
+  }
+  .app-skip-link {
+    position: fixed;
+    inset-block-start: 10px;
+    inset-inline-start: 16px;
+    z-index: 400;
+    transform: translateY(-150%);
+    border-radius: var(--radius-sm);
+    background: var(--primary);
+    color: var(--primary-foreground);
+    padding: 12px 18px;
+    font-weight: 700;
+  }
+  .app-skip-link:focus {
+    transform: none;
+  }
+  .page-header {
+    display: flex;
+    min-inline-size: 0;
+    flex-direction: column;
+    gap: 16px;
+    padding-block: 2px 4px;
+  }
+  .page-header-icon {
+    display: grid;
+    inline-size: 46px;
+    block-size: 46px;
+    flex-shrink: 0;
+    place-items: center;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    background: var(--accent);
+    color: var(--primary-text);
+    box-shadow: none;
+  }
+  .dark .page-header-icon,
+  [data-theme="dark"] .page-header-icon {
+    color: var(--link);
+    box-shadow: none;
+  }
+  .page-header-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+  }
+  .page-header-actions > * {
+    max-inline-size: 100%;
+  }
+  .metric-card {
+    display: block;
+    min-inline-size: 0;
+    inline-size: 100%;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    background-color: var(--card);
+    color: var(--card-foreground);
+    padding: 20px;
+    text-align: start;
+    box-shadow: var(--shadow-sm);
+    transition:
+      box-shadow 200ms var(--ease-standard),
+      border-color 200ms var(--ease-standard);
+  }
+  .dark .metric-card,
+  [data-theme="dark"] .metric-card {
+    border-color: color-mix(in srgb, var(--primary) 22%, var(--border));
+  }
+  .metric-card:hover {
+    box-shadow: var(--shadow-sm);
+  }
+  .dark .metric-card:hover,
+  [data-theme="dark"] .metric-card:hover {
+    box-shadow: var(--shadow-sm);
+  }
+  .metric-card-icon {
+    display: grid;
+    inline-size: 38px;
+    block-size: 38px;
+    flex-shrink: 0;
+    place-items: center;
+    border-radius: 12px;
+    border: 1px solid color-mix(in srgb, var(--primary) 20%, var(--border));
+    background: var(--accent);
+    color: var(--primary-text);
+  }
+  .dark .metric-card-icon,
+  [data-theme="dark"] .metric-card-icon {
+    color: var(--link);
+  }
+  .metric-card-description {
+    color: var(--muted-foreground);
+  }
+  .metric-card-brand {
+    border-color: color-mix(in srgb, var(--brand-spark) 45%, var(--primary));
+    background: var(--primary);
+    color: #ffffff;
+    box-shadow: var(--shadow-sm);
+  }
+  .metric-card-brand .metric-card-icon {
+    border-color: rgb(255 255 255 / 0.22);
+    background: rgb(255 255 255 / 0.14);
+    color: #ffffff;
+  }
+  .metric-card-brand .metric-card-description {
+    color: rgb(255 255 255 / 0.85);
+  }
+  .metric-card-success .metric-card-icon {
+    border-color: color-mix(in srgb, var(--success) 30%, var(--border));
+    background: color-mix(in srgb, var(--success) 12%, var(--card));
+    color: var(--success);
+  }
+  .metric-card-warning .metric-card-icon {
+    border-color: color-mix(in srgb, var(--warning) 30%, var(--border));
+    background: color-mix(in srgb, var(--warning) 12%, var(--card));
+    color: var(--warning);
+  }
+  .metric-card-interactive {
+    cursor: pointer;
+  }
+  .metric-card-interactive:hover {
+    border-color: var(--primary);
+  }
+
+  /* Lucide's directional icons point correctly in RTL by default. In English,
+     mirror only the directional families and preserve transform animations. */
+  [dir="ltr"] :is(
+    .lucide-chevron-left,
+    .lucide-chevron-right,
+    .lucide-arrow-left,
+    .lucide-arrow-right,
+    .lucide-chevrons-left,
+    .lucide-chevrons-right,
+    .lucide-arrow-big-left,
+    .lucide-arrow-big-right
+  ):not(.no-flip) {
+    scale: -1 1;
+  }
+
+  @media (min-width: 640px) {
+    .app-header {
+      padding-inline: 24px;
+    }
+    .app-content {
+      padding-inline: 24px;
+      padding-block-start: clamp(20px, 2.5vmin, 30px);
+    }
+    .metric-card {
+      padding: 22px;
+    }
+  }
+  @media (min-width: 1024px) {
+    .app-content {
+      padding: clamp(22px, 3vmin, 32px) 32px 40px;
+    }
+    .app-header {
+      padding-inline: 32px;
+    }
+    .page-header {
+      flex-direction: row;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+    .page-header-actions {
+      justify-content: flex-end;
+    }
+  }
+}

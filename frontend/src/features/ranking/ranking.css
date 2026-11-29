@@ -1,0 +1,313 @@
+.ranking-page {
+  --ranking-card-radius: 20px;
+  --ranking-control-radius: 12px;
+  /* ألوان الميداليات: ذهبي/فضي/برونزي مختلفة بوضوح، والنص الأبيض عليها يحقق AA. */
+  --medal-gold: #b45309;
+  --medal-silver: #64748b;
+  --medal-bronze: #92400e;
+}
+
+.ranking-medal--gold {
+  background: var(--medal-gold);
+  color: #fff;
+}
+
+.ranking-medal--silver {
+  background: var(--medal-silver);
+  color: #fff;
+}
+
+.ranking-medal--bronze {
+  background: var(--medal-bronze);
+  color: #fff;
+}
+
+.ranking-podium__card--gold {
+  border-color: color-mix(in srgb, var(--medal-gold) 55%, var(--border));
+}
+
+.ranking-podium__card--silver {
+  border-color: color-mix(in srgb, var(--medal-silver) 55%, var(--border));
+}
+
+.ranking-podium__card--bronze {
+  border-color: color-mix(in srgb, var(--medal-bronze) 55%, var(--border));
+}
+
+.ranking-page__header,
+.ranking-page__filters,
+.ranking-page__table-shell {
+  border-radius: var(--ranking-card-radius);
+}
+
+.ranking-page__header {
+  align-items: center;
+}
+
+.ranking-page__header-title {
+  font-size: clamp(1.5rem, 1.3rem + 0.7vw, 1.875rem);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.ranking-page__section-title {
+  font-weight: 700;
+}
+
+.ranking-page__search,
+.ranking-page__bonus-filter {
+  border-radius: var(--ranking-control-radius);
+}
+
+.ranking-page__bonus-filter {
+  min-height: 44px;
+}
+
+.ranking-podium {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: stretch;
+  gap: 1rem;
+}
+
+.ranking-podium__card {
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+  border-radius: var(--ranking-card-radius);
+  transition: border-color 180ms ease, box-shadow 180ms ease, transform 180ms ease;
+}
+
+.ranking-podium__card:hover {
+  transform: translateY(-2px);
+}
+
+.ranking-podium__card:focus-within {
+  outline: 3px solid color-mix(in srgb, var(--primary) 28%, transparent);
+  outline-offset: 2px;
+}
+
+.ranking-podium__member {
+  min-width: 0;
+}
+
+.ranking-podium__name,
+.ranking-podium__email {
+  max-width: 100%;
+  min-width: 0;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  text-wrap: balance;
+}
+
+.ranking-podium__email {
+  font-family: var(--font-mono);
+  direction: ltr;
+  text-align: center;
+}
+
+.ranking-podium__score {
+  font-family: var(--font-mono);
+  border-color: color-mix(in srgb, var(--primary) 24%, var(--border));
+  background: color-mix(in srgb, var(--accent) 82%, var(--card));
+  color: var(--link-text);
+}
+
+.ranking-podium__actions {
+  flex-wrap: wrap;
+}
+
+.ranking-podium__actions > button {
+  border-radius: var(--ranking-control-radius);
+}
+
+.ranking-table-shell {
+  overflow-x: auto;
+  overscroll-behavior-inline: contain;
+}
+
+.ranking-table {
+  min-width: 720px;
+  table-layout: auto;
+}
+
+.ranking-table th,
+.ranking-table td {
+  vertical-align: middle;
+}
+
+.ranking-table th {
+  font-family: var(--font-mono);
+  padding-block: 0.875rem;
+  padding-inline: 1rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+/* الحروف العربية متصلة: التباعد والتكبير يفكّكان الكلمة. نُبقيهما للاتينية فقط. */
+:dir(rtl) .ranking-table th,
+:dir(rtl) .ranking-table td::before {
+  font-family: inherit;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+.ranking-table td {
+  padding-block: 0.875rem;
+  padding-inline: 1rem;
+}
+
+.ranking-table td[data-col="member"] {
+  min-width: 14rem;
+}
+
+.ranking-table td[data-col="actions"] {
+  min-width: 7rem;
+}
+
+.ranking-table td[data-col="actions"] > span {
+  flex-wrap: wrap;
+}
+
+.ranking-table__member {
+  min-width: 0;
+}
+
+.ranking-table__member-name,
+.ranking-table__member-email {
+  max-width: 18rem;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+.ranking-table__member-email {
+  font-family: var(--font-mono);
+  direction: ltr;
+  text-align: start;
+}
+
+.ranking-modal__member-preview {
+  min-width: 0;
+}
+
+.ranking-modal__member-name,
+.ranking-modal__member-email {
+  min-width: 0;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+.ranking-modal__member-email {
+  direction: ltr;
+  text-align: start;
+}
+
+.ranking-table__bonus {
+  font-family: var(--font-mono);
+  display: inline-flex;
+  max-width: 100%;
+  align-items: center;
+  overflow-wrap: anywhere;
+  border-radius: var(--ranking-control-radius);
+  font-weight: 700;
+}
+
+.ranking-table__bonus--infinite {
+  border-color: color-mix(in srgb, var(--primary) 28%, var(--border));
+  background: var(--accent);
+  color: var(--link-text);
+}
+
+.ranking-table__bonus--positive {
+  border-color: color-mix(in srgb, #15803d 25%, var(--border));
+  background: color-mix(in srgb, #dcfce7 72%, var(--card));
+  color: #166534;
+}
+.dark .ranking-table__bonus--positive,
+[data-theme="dark"] .ranking-table__bonus--positive {
+  /* خلفية داكنة صريحة بدل color-mix مع #dcfce7 الذي كان ينتج أخضر باهتاً بتباين 1.33:1. */
+  border-color: color-mix(in srgb, #4ade80 42%, var(--border));
+  background: color-mix(in srgb, #16a34a 22%, var(--card));
+  color: #6ee7b7;
+}
+
+.ranking-table__bonus--negative {
+  border-color: color-mix(in srgb, #b91c1c 25%, var(--border));
+  background: color-mix(in srgb, #fee2e2 72%, var(--card));
+  color: #991b1b;
+}
+.dark .ranking-table__bonus--negative,
+[data-theme="dark"] .ranking-table__bonus--negative {
+  border-color: color-mix(in srgb, #f87171 42%, var(--border));
+  background: color-mix(in srgb, #ef4444 20%, var(--card));
+  color: #fca5a5;
+}
+
+.ranking-table__bonus--zero {
+  border-color: var(--border);
+  background: var(--sunken);
+  color: var(--muted-foreground);
+}
+
+@media (min-width: 768px) and (max-width: 1023px) {
+  .ranking-podium {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .ranking-podium__card--first {
+    grid-column: 1 / -1;
+    justify-self: center;
+    width: min(100%, 30rem);
+    order: -1;
+  }
+
+  .ranking-table-shell {
+    max-width: 100%;
+  }
+}
+
+@media (max-width: 767px) {
+  .ranking-page__header {
+    padding: 1rem;
+  }
+
+  .ranking-page__header-copy {
+    min-width: 0;
+  }
+
+  .ranking-page__header-description {
+    overflow-wrap: anywhere;
+  }
+
+  .ranking-podium {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  /* على عمود واحد يبدأ DOM بالمركز الثاني؛ نرفع الأول للأعلى. */
+  .ranking-podium__card--first {
+    order: -1;
+  }
+
+  .ranking-podium__card {
+    padding: 1rem;
+  }
+
+  .ranking-podium__card:hover {
+    transform: none;
+  }
+
+  .ranking-podium__name {
+    font-size: 1rem;
+  }
+
+}
+@media (prefers-reduced-motion: reduce) {
+  .ranking-podium__card {
+    transition: none;
+  }
+
+  .ranking-podium__card:hover {
+    transform: none;
+  }
+}

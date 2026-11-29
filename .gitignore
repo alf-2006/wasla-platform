@@ -1,0 +1,53 @@
+.playwright-mcp/
+.claude/
+
+# ملفات السجلات (hexstrike.log وغيرها) — لا تدخل المستودع
+*.log
+backend/whatsapp-bridge/.env
+backend/whatsapp-bridge/.env.*
+!backend/whatsapp-bridge/.env.example
+backend/whatsapp-bridge/data/
+# أسرار التطوير المحلية لجسر واتساب — لا تدخل المستودع أبداً
+backend/whatsapp-service/.env.local
+backend/whatsapp-service/.env
+
+# Dependencies
+node_modules/
+
+# Build output
+dist/
+# ملفات العمل المحلية وأسرار Vercel المسحوبة — لا تدخل المستودع
+.work/
+.manus/
+outputs/
+.vercel/output/
+.vercel/.env*
+
+*.apk
+
+# E2E Test Screenshots
+tests/e2e/screenshots/
+supabase/.temp/
+supabase/.branches/
+backend/supabase/.temp/
+
+# تقارير وسكرينشوتات فحص الواجهة (npm run ux:audit)
+/screenshots/
+# ملفات البيئة المحلية — frontend/.env.production متعمد ومحصور في قيم VITE_* العامة
+.env.local
+.env.*.local
+frontend/.env.local
+frontend/.env.*.local
+# مخرجات الفحص والأدوات المحلية غير القابلة لإعادة الإنتاج
+/audit/
+graphify-out/
+*.sarif
+.vite/
+# --- Open-source hygiene ---
+.vercel/
+.agents/
+docs/internal/
+docs/superpowers/
+docs/bilingual-member-profile.md
+frontend/.env.production
+backend/whatsapp-bridge/dist/

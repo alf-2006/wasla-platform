@@ -1,0 +1,67 @@
+name: Feature request
+description: Suggest an improvement to Admin وصلة.
+title: "[Feature]: "
+labels:
+  - enhancement
+body:
+  - type: markdown
+    attributes:
+      value: |
+        اشرح المشكلة أو فرصة التحسين قبل اقتراح الحل.
+        Please describe the problem or opportunity before proposing an implementation.
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem and user value / المشكلة وقيمة المستخدم
+      description: Who is affected, and what would become easier or safer?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed behavior / السلوك المقترح
+      description: Describe the desired behavior, including edge cases.
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives considered / البدائل
+      description: What alternatives or workarounds have you tried?
+    validations:
+      required: false
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area / المجال
+      options:
+        - Admin dashboard
+        - Member portal
+        - Accessibility
+        - Internationalization
+        - Security
+        - Developer experience
+        - Documentation
+        - Other
+    validations:
+      required: true
+  - type: dropdown
+    id: locale
+    attributes:
+      label: Locale and direction / اللغة والاتجاه
+      options:
+        - Arabic / RTL
+        - English / LTR
+        - Both / الاثنين
+        - Not applicable / لا ينطبق
+    validations:
+      required: true
+  - type: checkboxes
+    id: contribution
+    attributes:
+      label: Contribution
+      options:
+        - label: I searched existing issues and found no duplicate.
+          required: true
+        - label: I would be willing to help test or implement this.
+          required: false

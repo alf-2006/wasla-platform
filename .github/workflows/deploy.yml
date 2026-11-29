@@ -1,0 +1,247 @@
+name: Wasla — Build & Deploy
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'frontend/**'
+      - '.github/workflows/deploy.yml'
+      - 'tests/**'
+      - 'docs/ATTRIBUTION.md'
+      - 'README.md'
+  pull_request:
+    branches: [main]
+    paths:
+      - 'frontend/**'
+      - '.github/workflows/deploy.yml'
+      - 'tests/**'
+      - 'docs/ATTRIBUTION.md'
+      - 'README.md'
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  NODE_VERSION: '22'
+  WORKING_DIR: frontend
+
+permissions:
+  contents: read
+
+jobs:
+  # ─────────────────────────────────────────────────────────
+  # الوظيفة 1: فحص الجودة (TypeScript + UX Guard)
+  # ─────────────────────────────────────────────────────────
+  quality:
+    name: Quality Check
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: ${{ env.WORKING_DIR }}
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v5
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: npm
+          cache-dependency-path: ${{ env.WORKING_DIR }}/package-lock.json
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: TypeScript check
+        run: npx tsc -b --noEmit
+
+      - name: Lint
+        run: npm run lint
+
+      - name: UX Guard
+        run: node scripts/ux-guard.mjs
+        continue-on-error: true  # تحذير فقط، لا يوقف البناء
+
+      - name: Security regression tests
+        run: npm run test:security
+
+      - name: Unit & logic tests
+        run: npm run test:unit
+
+      - name: Dependency audit
+        run: npm audit --audit-level=high
+
+      - name: Wasla attribution integrity
+        run: node ../tests/verify-wasla-attribution.mjs
+
+      - name: Health Check (CI mode)
+        run: node scripts/wasla-health-check.mjs --json
+        env:
+          VITE_SUPABASE_URL: ${{ secrets.VITE_SUPABASE_URL }}
+          VITE_SUPABASE_ANON_KEY: ${{ secrets.VITE_SUPABASE_ANON_KEY }}
+          VITE_VAPID_PUBLIC_KEY: ${{ secrets.VITE_VAPID_PUBLIC_KEY }}
+        continue-on-error: true  # Health check لا يوقف CI
+
+  # ─────────────────────────────────────────────────────────
+  # الوظيفة 2: البناء
+  # ─────────────────────────────────────────────────────────
+  build:
+    name: Build
+    runs-on: ubuntu-latest
+    needs: quality
+    defaults:
+      run:
+        working-directory: ${{ env.WORKING_DIR }}
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v5
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: npm
+          cache-dependency-path: ${{ env.WORKING_DIR }}/package-lock.json
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Create .env.local for build
+        env:
+          VITE_SUPABASE_URL: ${{ secrets.VITE_SUPABASE_URL }}
+          VITE_SUPABASE_ANON_KEY: ${{ secrets.VITE_SUPABASE_ANON_KEY }}
+          VITE_VAPID_PUBLIC_KEY: ${{ secrets.VITE_VAPID_PUBLIC_KEY }}
+        run: |
+          # القيم العامة تُضاف عبر متغيرات المستودع/البيئة؛ الأسرار (إن وُجدت) تُضاف فقط عند ضبطها
+          : > .env.local
+          for k in VITE_SUPABASE_URL VITE_SUPABASE_ANON_KEY VITE_VAPID_PUBLIC_KEY; do
+            v="${!k}"
+            if [ -n "$v" ]; then echo "$k=$v" >> .env.local; fi
+          done
+          echo "✓ .env.local: $(wc -l < .env.local) متغير من الأسرار"
+
+      - name: Build
+        run: npx vite build
+        env:
+          # حزمة هوية اختيارية (متغير مستودع: Settings → Secrets and variables → Variables). فاضي = الهوية المحايدة
+          BRAND_PACK: ${{ vars.BRAND_PACK }}
+
+      - name: Verify build artifacts
+        env:
+          BRAND_PACK: ${{ vars.BRAND_PACK }}
+        run: |
+          for f in index.html sw.js manifest.json icons/icon-192.png icons/icon-512.png; do
+            test -f "dist/$f" || { echo "::error::missing dist/$f"; exit 1; }
+            echo "✓ $f"
+          done
+          if [ -n "$BRAND_PACK" ]; then
+            pack="branding/$BRAND_PACK"
+            for f in $(cd "$pack" && find . -type f ! -name '*.md' ! -name '*.sql' ! -name 'brand.json' | sed 's|^\./||'); do
+              cmp -s "$pack/$f" "dist/$f" || { echo "::error::brand pack file missing from dist: $f"; exit 1; }
+              echo "✓ brand pack ($BRAND_PACK): $f"
+            done
+          fi
+          leaked=$(find dist \( -name '*.sql' -o -name '*.md' -o -name 'brand.json' \) -print)
+          if [ -n "$leaked" ]; then echo "::error::internal brand pack files published: $leaked"; exit 1; fi
+          echo "✓ no internal brand pack files in dist"
+
+      - name: Upload build artifact
+        uses: actions/upload-artifact@v7
+        with:
+          name: dist
+          path: ${{ env.WORKING_DIR }}/dist
+          retention-days: 1
+
+  # ملاحظة أمنية: وظيفة نشر Preview على الـ PRs اتشالت.
+  # كانت بتعطي VERCEL_TOKEN لوظيفة بتشغّل كود الـ PR (npm ci + vercel deploy)،
+  # فأي PR خبيث يقدر يسرق التوكن. تكامل Vercel مع Git بينشر Preview تلقائياً
+  # من غير أي سر في GitHub Actions.
+  # ─────────────────────────────────────────────────────────
+  # الوظيفة 4: نشر Production (على push إلى main فقط)
+  # ─────────────────────────────────────────────────────────
+  deploy-production:
+    name: Deploy Production
+    runs-on: ubuntu-latest
+    needs: build
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    environment:
+      name: production
+      url: ${{ steps.deploy.outputs.production_url || 'https://admin-wasla.vercel.app' }}
+    env:
+      VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+      VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }}
+      VERCEL_PROJECT_ID: ${{ secrets.VERCEL_PROJECT_ID }}
+      PRODUCTION_URL: https://admin-wasla.vercel.app
+    defaults:
+      run:
+        working-directory: ${{ env.WORKING_DIR }}
+
+    steps:
+      - name: Check Vercel credentials
+        id: creds
+        run: |
+          if [ -n "$VERCEL_TOKEN" ] && [ -n "$VERCEL_ORG_ID" ] && [ -n "$VERCEL_PROJECT_ID" ]; then
+            echo "enabled=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "enabled=false" >> "$GITHUB_OUTPUT"
+            echo "::notice::أسرار Vercel غير مضبوطة — تم تخطي النشر من GitHub Actions، وسيتم فحص النشر التلقائي عبر تكامل Vercel مع Git."
+          fi
+        working-directory: .
+
+      - name: Checkout
+        if: steps.creds.outputs.enabled == 'true'
+        uses: actions/checkout@v7
+
+      - name: Setup Node.js
+        if: steps.creds.outputs.enabled == 'true'
+        uses: actions/setup-node@v5
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: npm
+          cache-dependency-path: ${{ env.WORKING_DIR }}/package-lock.json
+
+      - name: Install dependencies
+        if: steps.creds.outputs.enabled == 'true'
+        run: npm ci
+
+      - name: Deploy to Vercel (Production)
+        id: deploy
+        if: steps.creds.outputs.enabled == 'true'
+        run: |
+          URL=$(npx --yes vercel@68.0.0 deploy --prod --yes --token "$VERCEL_TOKEN" | tail -1)
+          if ! echo "$URL" | grep -Eq '^https://[^ ]+$'; then
+            echo "::error::فشل النشر على Vercel — لم يُرجَع رابط صالح: $URL"
+            exit 1
+          fi
+          echo "production_url=$URL" >> "$GITHUB_OUTPUT"
+
+      - name: Create Release Summary
+        working-directory: .
+        run: |
+          URL="${{ steps.deploy.outputs.production_url }}"
+          [ -n "$URL" ] || URL="$PRODUCTION_URL (نشر تلقائي عبر Vercel Git)"
+          echo "## نشر ناجح" >> $GITHUB_STEP_SUMMARY
+          echo "| البند | القيمة |" >> $GITHUB_STEP_SUMMARY
+          echo "|-------|--------|" >> $GITHUB_STEP_SUMMARY
+          echo "| الرابط | $URL |" >> $GITHUB_STEP_SUMMARY
+          echo "| الـ Commit | ${{ github.sha }} |" >> $GITHUB_STEP_SUMMARY
+          echo "| التاريخ | $(date '+%Y-%m-%d %H:%M UTC') |" >> $GITHUB_STEP_SUMMARY
+
+      - name: Verify security headers on production
+        working-directory: .
+        run: |
+          URL="${{ steps.deploy.outputs.production_url }}"
+          [ -n "$URL" ] || URL="$PRODUCTION_URL"
+          for i in 1 2 3; do
+            HEADERS=$(curl -sSI "$URL/admin/login" || true)
+            echo "$HEADERS"
+            echo "$HEADERS" | grep -qi 'content-security-policy:' && echo "CSP enforced" && exit 0
+            echo "CSP header missing (attempt $i/3) - retrying in 15s..."
+            sleep 15
+          done
+          echo "::error::Content-Security-Policy header missing on production after deploy"
+          exit 1

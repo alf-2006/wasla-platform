@@ -1,0 +1,288 @@
+{
+  "version": "1.0.0",
+  "generatedAt": "2026-11-29T10:49:07.426Z",
+  "algorithm": "sha256",
+  "totalFiles": 40,
+  "files": [
+    {
+      "file": "0001_security_hardening.sql",
+      "version": "0001",
+      "desc": "RLS + Column Security + Vault",
+      "sha256": "63cc30f6fc07ac9aa4202bee9b33723654623d1e401cd270a0b5118364da998d",
+      "bytes": 6153
+    },
+    {
+      "file": "0002_whatsapp_settings.sql",
+      "version": "0002",
+      "desc": "WhatsApp Settings Table",
+      "sha256": "ab0ab95d9caf92a8cc1bd6eb03c13819a2e97f7c047ea7fb436735c06bf412cd",
+      "bytes": 510
+    },
+    {
+      "file": "0003_atomic_approval_and_member_lookup.sql",
+      "version": "0003",
+      "desc": "Atomic Approval + Member Lookup RPC",
+      "sha256": "9c39ae2573f971f36dfaec1a015de40d0565767009274ec0a97731167192b4bf",
+      "bytes": 8915
+    },
+    {
+      "file": "0004_push_notifications.sql",
+      "version": "0004",
+      "desc": "Push Subscription Column + RPC",
+      "sha256": "2a96c5de28c4642cc674d343340a64f1215c8584a43cd4f0ac85755d99bd4ff8",
+      "bytes": 1422
+    },
+    {
+      "file": "0005_announcements_system.sql",
+      "version": "0005",
+      "desc": "Announcements System (6 RPCs)",
+      "sha256": "51cf1a3661571533569050d602f8bea16e473682bf020631dc6e1ce93334dcee",
+      "bytes": 9754
+    },
+    {
+      "file": "0006_remove_team_concept.sql",
+      "version": "0006",
+      "desc": "Remove Team Concept",
+      "sha256": "31d1d71feca7addfdd7ee399f14c34bf5ccbfdda1a467bf1ccccbf61a946f8d8",
+      "bytes": 2246
+    },
+    {
+      "file": "0007_device_session_token.sql",
+      "version": "0007",
+      "desc": "Single Device Session Token",
+      "sha256": "afb9ca21514b759da4cc58e6c4d1f468e16995d5310a81ac9ffe4d08d9288eb6",
+      "bytes": 2677
+    },
+    {
+      "file": "0008_admin_email_rls.sql",
+      "version": "0008",
+      "desc": "Admin Emails RLS restriction",
+      "sha256": "bbabc53fdd55b61d8677ccfa7f61d2e440534224628cac12523f9b3adfc6c8d4",
+      "bytes": 2701
+    },
+    {
+      "file": "0009_member_device_binding.sql",
+      "version": "0009",
+      "desc": "Device-Bound Member RPCs (BOLA fix)",
+      "sha256": "d090d2291297a95f57afb9fd25a7b3c7e03ffcc489e04338b17a96221a5eea79",
+      "bytes": 23751
+    },
+    {
+      "file": "0010_announcement_views.sql",
+      "version": "0010",
+      "desc": "Announcement View Tracking + Per-Member Details",
+      "sha256": "7080d25ae8e06fad8c446121be96a65f8efaa049710e90a09945ea2631a4305c",
+      "bytes": 7878
+    },
+    {
+      "file": "0011_rogue_policy_cleanup.sql",
+      "version": "0011",
+      "desc": "Remove Rogue Database Policies",
+      "sha256": "4a74df95194dee376c317f26a88069bdd48a7ef736888ec54916b78af57c4c0b",
+      "bytes": 726
+    },
+    {
+      "file": "0012_task_bonus_and_deadline_time.sql",
+      "version": "0012",
+      "desc": "Per-Task Bonus + Deadline Time",
+      "sha256": "3e40137c559be725b14092e10f5aed053a288264fe44090099593cebfd5836b0",
+      "bytes": 6152
+    },
+    {
+      "file": "0013_member_device_sessions.sql",
+      "version": "0013",
+      "desc": "Multi-Device Member Sessions",
+      "sha256": "5c920bd8436d05089fbf07a9e33cc522554f414b547ae4a7742a6473b2ff32ba",
+      "bytes": 6037
+    },
+    {
+      "file": "0014_admin_access_control.sql",
+      "version": "0014",
+      "desc": "Immutable Owner + Admin Account Management",
+      "sha256": "6d5c47740c3d88a65839956dc510c0b53325011f1770b26c5c6abd75739b1496",
+      "bytes": 6676
+    },
+    {
+      "file": "0015_admin_permissions_and_full_delete.sql",
+      "version": "0015",
+      "desc": "Per-Section Permissions + Full Auth Account Deletion",
+      "sha256": "b6beb5cd02698d46501e4cc81aed7675d8cfd324a0648fa78df8ee2bb5f2892d",
+      "bytes": 15828
+    },
+    {
+      "file": "0016_member_infinite_bonus.sql",
+      "version": "0016",
+      "desc": "Audited Infinite Member Bonus",
+      "sha256": "1bf89191fddd7b9f9b5e4e0b0d0df254d33438e6e6fa9680f94a6347e357977e",
+      "bytes": 6045
+    },
+    {
+      "file": "0017_member_bonus_privacy.sql",
+      "version": "0017",
+      "desc": "Device-Verified Bonus Read + Private Notes",
+      "sha256": "24b94f4d2254b063d314b3ad69b368d4649f228b994b84e7daeca06ade3672ef",
+      "bytes": 3167
+    },
+    {
+      "file": "0018_task_approval_reversal_and_ratings.sql",
+      "version": "0018",
+      "desc": "Permission-Safe Task Approval Reversal + Rating RPC",
+      "sha256": "994c3151269a141688182b7050e87c8cf28125da44693fbbdb25e8afa0d1ff3a",
+      "bytes": 13346
+    },
+    {
+      "file": "0019_member_information_and_ratings.sql",
+      "version": "0019",
+      "desc": "Custom Member Information Forms + Admin Ratings",
+      "sha256": "0012d3b6570bef83b741bc1777c99105aaf03477381c5baf9c377d6f4ee50547",
+      "bytes": 18142
+    },
+    {
+      "file": "0020_member_custom_fields.sql",
+      "version": "0020",
+      "desc": "Dynamic Member Custom Fields (JSONB + Metadata)",
+      "sha256": "05e9b08ec52cf339904a8027cca1fa757798f868246427906a52ca9a1b1df8a0",
+      "bytes": 22776
+    },
+    {
+      "file": "0021_member_evaluations.sql",
+      "version": "0021",
+      "desc": "Formal Member Evaluations System",
+      "sha256": "d17e7813d262e399f2bb543e48472febabf9bf42735a1004b9367c053ea65e60",
+      "bytes": 4852
+    },
+    {
+      "file": "0022_dynamic_owner_authorization.sql",
+      "version": "0022",
+      "desc": "Dynamic Owner Authorization & Superuser Bootstrap",
+      "sha256": "8fce3d32deb7473622d68e39401cd77154cf877b8b92c068fe2991f65b363d31",
+      "bytes": 12001
+    },
+    {
+      "file": "0023_evaluations_admin_permission.sql",
+      "version": "0023",
+      "desc": "Evaluations First-Class Admin Permission",
+      "sha256": "98229ece4b36b463e92d52d89c4df96984239f582a8b6f3c2ad9c0578cd0b57a",
+      "bytes": 8702
+    },
+    {
+      "file": "0024_platform_customization.sql",
+      "version": "0024",
+      "desc": "Platform Customization (White-Label Identity + Design System)",
+      "sha256": "30cc4f642b86147539edbd1c9865b6d46ddee4a403692c05407473ed157bf0ce",
+      "bytes": 15469
+    },
+    {
+      "file": "0025_internal_teams.sql",
+      "version": "0025",
+      "desc": "Internal Teams (named teams, optional lead, many-to-many membership)",
+      "sha256": "c3928fbda3c506688c33915b1ed76852b8eace3cc0ceb8cf2e151419205ea95d",
+      "bytes": 11153
+    },
+    {
+      "file": "0026_team_targeting.sql",
+      "version": "0026",
+      "desc": "Team targeting for tasks & announcements (auto-sync on join/leave)",
+      "sha256": "52323fdc2b6be0cbf56fe2f4635f358e74f7c494491d11d617de57f2613886e6",
+      "bytes": 18030
+    },
+    {
+      "file": "0027_message_templates.sql",
+      "version": "0027",
+      "desc": "Editable WhatsApp message templates (task & announcement)",
+      "sha256": "5550a511db0e75a5f624803e3e38aa8170ecb95fa9f36afa86b14ac6718ba603",
+      "bytes": 5611
+    },
+    {
+      "file": "0028_member_self_profile.sql",
+      "version": "0028",
+      "desc": "Device-Verified Member Self-Service Profile",
+      "sha256": "957f120b20e02bb3ed619ecb66f87aabf3e9b5353da264466599db612b042b3a",
+      "bytes": 13881
+    },
+    {
+      "file": "0029_whatsapp_delivery_and_reminders.sql",
+      "version": "0029",
+      "desc": "WhatsApp delivery history, retry failed, media bucket & scheduled reminders",
+      "sha256": "1859a109edb1ca11144439bd27d359f4f5cd7aa6b615f16f72a08505160df1ed",
+      "bytes": 28848
+    },
+    {
+      "file": "0030_submission_revision_loop.sql",
+      "version": "0030",
+      "desc": "Task submission revision loop, timeline & separated admin feedback",
+      "sha256": "b371aa0bed26886908b247cac9b7e049a493884f3f8e04b2835290aa1c972e28",
+      "bytes": 16505
+    },
+    {
+      "file": "0031_team_lead_portal.sql",
+      "version": "0031",
+      "desc": "Team Lead Portal RPCs with team isolation & self-action protection",
+      "sha256": "3b76c8ad59d06810af00c4faea0941c57969a3de06451d31e4d10dcc25b93dd5",
+      "bytes": 40404
+    },
+    {
+      "file": "0032_admin_audit_log.sql",
+      "version": "0032",
+      "desc": "Immutable Admin & Team Lead Audit Log with automatic triggers",
+      "sha256": "4bf373642f7e1aa1484f725e2a86484437560d0e38c927fc63d3b5d06f96c785",
+      "bytes": 16521
+    },
+    {
+      "file": "0033_security_hardening_and_drift_cleanup.sql",
+      "version": "0033",
+      "desc": "Private helper schema, revoke TRUNCATE/TRIGGER/REFERENCES, FK indexes, drift cleanup & explicit RLS",
+      "sha256": "011032aa4e27d5721294407b0174b9e86a7f68fe90e9eead00cb8adb55d00b12",
+      "bytes": 26128
+    },
+    {
+      "file": "0034_normalize_3nf_tables.sql",
+      "version": "0034",
+      "desc": "1NF/2NF/3NF normalized tables (assignments, bonus ledger, announcements, push subs, custom fields) & SECURITY INVOKER views",
+      "sha256": "29fd19ddd3e210a8d10a4dad0ab15fe4f38ec611ae6dd4f31933a7a36c6a6772",
+      "bytes": 51127
+    },
+    {
+      "file": "0035_team_resources_and_storage.sql",
+      "version": "0035",
+      "desc": "Team Resources / Knowledge Hub, private storage bucket, V4 audit categories & Team Lead resource RPCs",
+      "sha256": "f3a94b708d144cb7897edda2140d87ca43c139c75b7dd8507ca4ea0357c71a6b",
+      "bytes": 25252
+    },
+    {
+      "file": "0036_polls_and_leave_requests.sql",
+      "version": "0036",
+      "desc": "Polls & Quick Forms (3NF + non-voters) and Leave/Excuse Requests with claim_task_reminder pause guard",
+      "sha256": "cfe13b305f92298a570e7425e7c23612c4c53a9e5da1365a16e8f37090d79ad0",
+      "bytes": 51568
+    },
+    {
+      "file": "0037_badges_certificates_and_unified_notifications.sql",
+      "version": "0037",
+      "desc": "Automatic Badges & Milestones, Persistent Certificates with QR verification & Unified In-App Notification Center",
+      "sha256": "969a5e258db982822106df860262146f3d9a2075089a08cd505a4a3b96192ee2",
+      "bytes": 38374
+    },
+    {
+      "file": "0038_analytics_views_and_bonus_statement.sql",
+      "version": "0038",
+      "desc": "Team Analytics Comparison view (v_team_analytics) & chronological Bonus Ledger Statement RPC",
+      "sha256": "1dfc6fe6f088f0d455285fbdc6b214e8e0b8a3c265f47f35fdd78e0e66116ccd",
+      "bytes": 10196
+    },
+    {
+      "file": "0039_security_round2.sql",
+      "version": "0039",
+      "desc": "Round-2 hardening: team-lead task scope, inactive-member lock, rate limits, storage path guard, private realtime channel",
+      "sha256": "6ddba1e98105f23738fe7fae58627871d6348fbea0aafb937f5a58c452152528",
+      "bytes": 30880
+    },
+    {
+      "file": "0040_poll_reopen_clears_expiry.sql",
+      "version": "0040",
+      "desc": "Reopen expired or closed polls by clearing the previous expiry",
+      "sha256": "a52453e43b3d699b9672f7aac3a5c8417bfad90b264dba4d1946362f65c7605e",
+      "bytes": 1708
+    }
+  ]
+}
