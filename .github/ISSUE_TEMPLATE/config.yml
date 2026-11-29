@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Security vulnerability
+    url: https://github.com/alf-2006/wasla-platform/security/advisories/new
+    about: Report vulnerabilities privately; do not disclose secrets in a public issue.
+  - name: Documentation and contribution guide
+    url: https://github.com/alf-2006/wasla-platform/blob/main/CONTRIBUTING.md
+    about: Read the contribution workflow before opening an issue.

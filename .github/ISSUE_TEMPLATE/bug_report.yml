@@ -1,0 +1,82 @@
+name: Bug report
+description: Report a reproducible problem in Admin وصلة.
+title: "[Bug]: "
+labels:
+  - bug
+body:
+  - type: markdown
+    attributes:
+      value: |
+        شكرًا على البلاغ. لا تضع أسرارًا أو بيانات أعضاء حقيقية هنا.
+        Thanks for helping improve Admin وصلة. Never include secrets or real member data.
+  - type: textarea
+    id: summary
+    attributes:
+      label: Summary / الملخص
+      description: What happened, and what did you expect?
+      placeholder: Describe the observed and expected behavior.
+    validations:
+      required: true
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Steps to reproduce / خطوات إعادة المشكلة
+      placeholder: |
+        1. Go to ...
+        2. Select ...
+        3. Observe ...
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Commit, release, or deployment
+      placeholder: e.g. main @ abc1234
+    validations:
+      required: true
+  - type: dropdown
+    id: locale
+    attributes:
+      label: Locale and direction / اللغة والاتجاه
+      options:
+        - Arabic / RTL
+        - English / LTR
+        - Both / الاثنين
+        - Not applicable / لا ينطبق
+    validations:
+      required: true
+  - type: dropdown
+    id: viewport
+    attributes:
+      label: Affected viewport / المقاس المتأثر
+      options:
+        - Mobile
+        - Desktop
+        - Both
+        - Not applicable
+    validations:
+      required: true
+  - type: textarea
+    id: environment
+    attributes:
+      label: Environment / البيئة
+      description: Browser, OS, device, and relevant setup.
+      placeholder: Browser and version, OS, device, deployment URL (if public).
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Logs or screenshots / السجلات أو اللقطات
+      description: Redact tokens, emails, phone numbers, and other personal data.
+    validations:
+      required: false
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Triage checklist
+      options:
+        - label: I searched existing issues.
+          required: true
+        - label: I removed secrets and personal data from this report.
+          required: true

@@ -1,0 +1,329 @@
+@layer components {
+  .app-shell {
+    --app-bottom-nav-h: calc(var(--bottom-nav-h) + env(safe-area-inset-bottom));
+  }
+
+  .header-leading,
+  .header-actions {
+    display: flex;
+    min-inline-size: 0;
+    align-items: center;
+  }
+
+  .header-leading {
+    gap: 10px;
+  }
+
+  .header-actions {
+    flex-shrink: 0;
+    gap: 8px;
+  }
+
+  .header-title-block {
+    min-inline-size: 0;
+  }
+
+  .header-title {
+    max-inline-size: min(42vw, 420px);
+    overflow: hidden;
+    color: var(--foreground);
+    font-size: var(--fs-sm);
+    font-weight: 800;
+    letter-spacing: -0.01em;
+    line-height: 1.35;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .header-breadcrumbs {
+    display: none;
+    min-inline-size: 0;
+    margin-block-start: 2px;
+    color: var(--muted-foreground);
+    font-size: 11px;
+    font-weight: 700;
+    line-height: 1.25;
+  }
+
+  .header-breadcrumbs ol {
+    display: flex;
+    min-inline-size: 0;
+    align-items: center;
+    gap: 4px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .header-breadcrumbs li {
+    min-inline-size: 0;
+  }
+
+  .header-breadcrumbs a {
+    color: var(--muted-foreground);
+    text-decoration: none;
+  }
+
+  .header-breadcrumbs a:hover {
+    color: var(--primary-text);
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+
+  .header-breadcrumb-separator {
+    display: inline-flex;
+    flex-shrink: 0;
+    color: var(--subtle-foreground);
+  }
+
+  .header-breadcrumb-group,
+  .header-breadcrumb-current {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .header-breadcrumb-current {
+    color: var(--link-text);
+  }
+
+  .header-command-trigger,
+  .header-command-mobile {
+    align-items: center;
+    border: 1px solid var(--border);
+    background: var(--card);
+    color: var(--muted-foreground);
+    cursor: pointer;
+    transition: background-color 180ms var(--ease-standard), border-color 180ms var(--ease-standard), color 180ms var(--ease-standard), box-shadow 180ms var(--ease-standard);
+  }
+
+  .header-command-trigger {
+    min-block-size: 44px;
+    min-inline-size: min(220px, 26vw);
+    justify-content: flex-start;
+    gap: 8px;
+    border-radius: var(--radius-sm);
+    padding-inline: 12px;
+    font-size: 12px;
+    font-weight: 700;
+  }
+
+  .header-command-trigger span {
+    min-inline-size: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .header-command-trigger kbd {
+    flex-shrink: 0;
+    margin-inline-start: auto;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    background: var(--sunken);
+    color: var(--subtle-foreground);
+    font-family: var(--font-mono);
+    font-size: 10px;
+    font-weight: 700;
+    line-height: 1;
+    padding: 5px 6px;
+  }
+
+  .header-command-mobile {
+    display: grid;
+    inline-size: 44px;
+    block-size: 44px;
+    flex-shrink: 0;
+    place-items: center;
+    border-radius: var(--radius-sm);
+  }
+
+  .header-command-trigger:hover,
+  .header-command-mobile:hover {
+    border-color: color-mix(in srgb, var(--primary) 40%, var(--border));
+    background: var(--accent);
+    color: var(--primary-text);
+    box-shadow: var(--shadow-xs);
+  }
+
+  .header-theme-toggle {
+    display: grid;
+  }
+
+  .header-language-toggle {
+    display: none;
+  }
+
+  .header-user-menu {
+    position: relative;
+    flex-shrink: 0;
+  }
+
+  .header-user-trigger {
+    display: inline-flex;
+    min-block-size: 44px;
+    min-inline-size: 44px;
+    align-items: center;
+    gap: 9px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    background: var(--card);
+    color: var(--foreground);
+    cursor: pointer;
+    padding: 4px 8px;
+    text-align: start;
+    transition: background-color 180ms var(--ease-standard), border-color 180ms var(--ease-standard), box-shadow 180ms var(--ease-standard);
+  }
+
+  .header-user-trigger:hover,
+  .header-user-trigger[aria-expanded="true"] {
+    border-color: color-mix(in srgb, var(--primary) 40%, var(--border));
+    background: var(--accent);
+    box-shadow: var(--shadow-xs);
+  }
+
+  .header-user-menu-copy {
+    display: flex;
+    min-inline-size: 0;
+    flex-direction: column;
+    line-height: 1.2;
+  }
+
+  .header-user-name,
+  .header-user-role {
+    max-inline-size: 136px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .header-user-name {
+    color: var(--foreground);
+    font-size: 12px;
+    font-weight: 800;
+  }
+
+  .header-user-role {
+    margin-block-start: 3px;
+    color: var(--link-text);
+    font-size: 10px;
+    font-weight: 700;
+  }
+
+  .header-user-menu-list {
+    position: absolute;
+    inset-block-start: calc(100% + 6px);
+    inset-inline-end: 0;
+    z-index: var(--z-toast);
+    display: flex;
+    min-inline-size: 218px;
+    max-inline-size: min(300px, calc(100vw - 16px));
+    flex-direction: column;
+    gap: 3px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    background: var(--popover);
+    padding: 6px;
+    box-shadow: var(--shadow-lg);
+  }
+
+  .header-user-menu-item {
+    display: flex;
+    min-block-size: 44px;
+    inline-size: 100%;
+    align-items: center;
+    gap: 10px;
+    border: 0;
+    border-radius: 10px;
+    background: transparent;
+    color: var(--popover-foreground);
+    cursor: pointer;
+    padding: 7px 10px;
+    text-align: start;
+  }
+
+  .header-user-menu-item:hover,
+  .header-user-menu-item:focus-visible {
+    background: var(--accent);
+    color: var(--primary-text);
+  }
+
+  .header-user-menu-item.is-destructive {
+    color: var(--destructive);
+  }
+
+  .header-user-menu-item-copy {
+    display: flex;
+    min-inline-size: 0;
+    flex: 1;
+    flex-direction: column;
+    gap: 2px;
+    font-size: 13px;
+    font-weight: 700;
+  }
+
+  .header-user-menu-item-copy span,
+  .header-user-menu-item-copy small {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .header-user-menu-item-copy small {
+    color: var(--muted-foreground);
+    font-size: 10px;
+    font-weight: 600;
+  }
+
+  @media (min-width: 640px) {
+    .header-breadcrumbs {
+      display: block;
+    }
+
+    .header-language-toggle {
+      display: inline-flex;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .app-shell {
+      --app-bottom-nav-h: 0px;
+    }
+  }
+
+  @media (max-width: 639px) {
+    .header-leading {
+      flex: 1;
+    }
+
+    .header-title {
+      max-inline-size: min(54vw, 240px);
+    }
+
+    /* على الموبايل عنوان الصفحة ظاهر في الهيدر، ومسار التنقل المختصر كان بيكرر
+       نفس النص تحته مباشرة. بنخفيه ونسيب العنوان لوحده. */
+    .header-breadcrumbs {
+      display: none;
+    }
+
+    .header-title-block {
+      max-inline-size: 100%;
+    }
+
+    .header-actions {
+      gap: 4px;
+    }
+
+    .header-theme-toggle {
+      display: none;
+    }
+
+    .header-user-trigger {
+      padding: 0;
+    }
+
+    .header-user-menu-copy {
+      display: none;
+    }
+  }
+}

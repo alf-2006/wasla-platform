@@ -1,0 +1,58 @@
+name: Translation and language quality
+description: Report missing, unclear, or incorrect Arabic/English copy.
+title: "[Translation]: "
+labels:
+  - i18n
+body:
+  - type: markdown
+    attributes:
+      value: |
+        لا تضف بيانات شخصية أو أسرارًا. اذكر النص كما يظهر في الواجهة فقط.
+        Do not include personal data or secrets; quote only the UI text needed to explain the issue.
+  - type: dropdown
+    id: direction
+    attributes:
+      label: Language direction / اتجاه اللغة
+      options:
+        - Arabic (RTL)
+        - English (LTR)
+        - Both
+    validations:
+      required: true
+  - type: textarea
+    id: current
+    attributes:
+      label: Current text / النص الحالي
+      description: Include the exact visible text and where it appears.
+    validations:
+      required: true
+  - type: textarea
+    id: suggested
+    attributes:
+      label: Suggested text / النص المقترح
+      description: Provide a friendly Egyptian Arabic or natural English alternative, as appropriate.
+    validations:
+      required: true
+  - type: input
+    id: location
+    attributes:
+      label: Route or location / الصفحة أو المكان
+      placeholder: e.g. /admin/tasks, dialog title, or button label
+    validations:
+      required: true
+  - type: textarea
+    id: context
+    attributes:
+      label: Context / السياق
+      description: Explain the meaning, plural/contextual issue, or accessibility concern.
+    validations:
+      required: false
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Checklist
+      options:
+        - label: I checked the issue is not already reported.
+          required: true
+        - label: I checked the suggested text for placeholders and meaning.
+          required: true

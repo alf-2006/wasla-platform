@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<paths xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- الملفات المشتركة بتتكتب في cache/shared_exports فقط.
+         external-path كان بيفتح جذر التخزين الخارجي كله لأي تطبيق بياخد URI. -->
+    <cache-path name="shared_exports" path="shared_exports/" />
+</paths>

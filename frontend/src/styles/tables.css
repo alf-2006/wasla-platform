@@ -1,0 +1,106 @@
+@layer components {
+  .data-table {
+    display: block;
+    inline-size: 100%;
+    border-collapse: collapse;
+  }
+  .data-table thead {
+    position: absolute;
+    inline-size: 1px;
+    block-size: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+  .data-table tbody,
+  .data-table tr,
+  .data-table td {
+    display: block;
+    inline-size: 100%;
+  }
+  .data-table tr {
+    padding-block: 12px;
+    border-block-end: 1px solid var(--border);
+  }
+  .data-table tbody tr:last-child {
+    border-block-end: 0;
+  }
+  .data-table td {
+    display: grid;
+    grid-template-columns: minmax(6rem, 34%) minmax(0, 1fr);
+    align-items: center;
+    gap: 12px;
+    min-inline-size: 0;
+    padding: 9px 16px;
+    overflow-wrap: anywhere;
+    text-align: start;
+  }
+  .data-table td > * {
+    min-inline-size: 0;
+    max-inline-size: 100%;
+  }
+  .data-table td::before {
+    content: attr(data-label);
+    font-family: var(--font-mono);
+    color: var(--muted-foreground);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+  .data-table th {
+    font-family: var(--font-mono);
+    color: var(--muted-foreground);
+    font-size: 0.75rem;
+    line-height: 1rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    text-align: start;
+    border-block-end: 1px solid var(--border);
+  }
+  .data-table tbody tr {
+    transition: background-color 160ms var(--ease-standard);
+  }
+  .data-table tbody tr:hover {
+    background: color-mix(in srgb, var(--accent) 65%, transparent);
+  }
+  @media (min-width: 768px) {
+    .data-table {
+      display: table;
+    }
+    .data-table thead {
+      position: static;
+      inline-size: auto;
+      block-size: auto;
+      overflow: visible;
+      clip-path: none;
+      background: color-mix(in srgb, var(--sunken) 90%, var(--card));
+    }
+    .data-table tbody {
+      display: table-row-group;
+    }
+    .data-table tr {
+      display: table-row;
+      padding: 0;
+    }
+    .data-table th,
+    .data-table td {
+      display: table-cell;
+      inline-size: auto;
+      padding: 14px 16px;
+    }
+    .data-table td::before {
+      content: none;
+    }
+  }
+  @media (min-width: 1024px) {
+    .data-table thead {
+      position: sticky;
+      inset-block-start: calc(var(--header-h) + var(--offline-bar-h, 0px));
+      z-index: 1;
+      backdrop-filter: saturate(160%) blur(12px);
+      -webkit-backdrop-filter: saturate(160%) blur(12px);
+    }
+  }
+}

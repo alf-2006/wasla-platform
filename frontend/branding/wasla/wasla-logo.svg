@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-labelledby="title desc">
+  <title id="title">وصلة تك</title>
+  <desc id="desc">علامة هندسية متشابكة لوصلة تك</desc>
+  <rect width="64" height="64" rx="16" fill="#01031b"/>
+  <path d="M18 18h12c8.837 0 16 7.163 16 16v12H34V34a4 4 0 0 0-4-4h-12V18Z" fill="#fff"/>
+  <path d="M46 46H34c-8.837 0-16-7.163-16-16V18h12v12a4 4 0 0 0 4 4h12v12Z" fill="#8b5cf6"/>
+  <path d="M30 18h4v28h-4z" fill="#c4b5fd" opacity=".9"/>
+</svg>
