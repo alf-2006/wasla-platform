@@ -1,0 +1,24 @@
+/*
+ * جدول التقييمات: رأس الجدول اللاصق العام (styles/tables.css) كان يغطي الصف الأول
+ * داخل كارت قابل للتمرير، فنعطله محلياً هنا بدل تعديل النمط المشترك.
+ */
+.evaluations-table thead {
+  position: static;
+  inset-block-start: auto;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+
+/* الحروف العربية لا تُفكَّك بتباعد أحرف/تكبير، نُبقي التنسيق للاتينية فقط. */
+:dir(rtl) .evaluations-table th {
+  font-family: inherit;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+@media (max-width: 767px) {
+  /* منع أي تمرير أفقي طفيف على الشاشات الضيقة (390/320). */
+  .evaluations-table {
+    max-inline-size: 100%;
+  }
+}

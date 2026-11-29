@@ -1,0 +1,155 @@
+name: Build Android APK
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - 'frontend/**'
+      - '.github/workflows/build-apk.yml'
+  workflow_dispatch:
+
+# مفيش تشغيل على pull_request عن قصد: الوظيفة دي بتفك أسرار التوقيع وتشغّل
+# Gradle على كود الفرع — كود خارجي مايلمسش الأسرار. بناء الـ APK على main
+# أو يدوياً (workflow_dispatch) فقط.
+permissions:
+  contents: write
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build-apk:
+    name: Build Wasla Android APK
+    runs-on: ubuntu-latest
+    env:
+      # رقم الإصدار يزيد تلقائياً مع كل تشغيل → أندرويد يقبل التحديث فوق النسخة القديمة
+      WASLA_VERSION_CODE: ${{ github.run_number }}
+      WASLA_VERSION_NAME: 2.0.${{ github.run_number }}
+
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v7
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v5
+        with:
+          node-version: '22'
+          cache: 'npm'
+          cache-dependency-path: frontend/package-lock.json
+
+      - name: Setup Java JDK 21
+        uses: actions/setup-java@v6
+        with:
+          distribution: 'temurin'
+          java-version: '21'
+
+      - name: Install Dependencies and Build Web Bundle
+        working-directory: frontend
+        env:
+          # التطبيق ده بيتنشر باسم «وصلة تك» (appId com.wasla.app)، فبيتبني بحزمة هوية وصلة.
+          # الـ fork يقدر يغيّرها بمتغير المستودع BRAND_PACK (Settings → Secrets and variables → Variables).
+          BRAND_PACK: ${{ vars.BRAND_PACK || 'wasla' }}
+        run: |
+          npm ci
+          npx vite build
+
+      - name: Verify Brand Pack in Web Bundle
+        working-directory: frontend
+        env:
+          BRAND_PACK: ${{ vars.BRAND_PACK || 'wasla' }}
+        run: |
+          pack="branding/$BRAND_PACK"
+          test -d "$pack" || { echo "::error::brand pack not found: $pack"; exit 1; }
+          for f in $(cd "$pack" && find . -type f ! -name '*.md' ! -name '*.sql' ! -name 'brand.json' | sed 's|^\./||'); do
+            cmp -s "$pack/$f" "dist/$f" || { echo "::error::brand pack file missing from dist: $f"; exit 1; }
+            echo "✓ brand pack ($BRAND_PACK): $f"
+          done
+          leaked=$(find dist \( -name '*.sql' -o -name '*.md' -o -name 'brand.json' \) -print)
+          if [ -n "$leaked" ]; then echo "::error::internal brand pack files published: $leaked"; exit 1; fi
+          echo "✓ no internal brand pack files in dist"
+
+      - name: Sync Capacitor Android Project
+        working-directory: frontend
+        run: npx cap sync android
+
+      - name: Prepare release signing key
+        id: signing
+        env:
+          ANDROID_KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+        run: |
+          if [ -n "$ANDROID_KEYSTORE_BASE64" ] && [ -n "$ANDROID_KEYSTORE_PASSWORD" ] && [ -n "$ANDROID_KEY_ALIAS" ]; then
+            path="$RUNNER_TEMP/wasla-release.jks"
+            echo "$ANDROID_KEYSTORE_BASE64" | base64 -d > "$path"
+            echo "ANDROID_KEYSTORE_PATH=$path" >> "$GITHUB_ENV"
+            echo "mode=release" >> "$GITHUB_OUTPUT"
+            echo "✓ توقيع release ثابت — التحديثات هتتثبت فوق النسخة القديمة"
+          else
+            echo "mode=debug" >> "$GITHUB_OUTPUT"
+            echo "::warning::أسرار التوقيع (ANDROID_KEYSTORE_BASE64 / ANDROID_KEYSTORE_PASSWORD / ANDROID_KEY_ALIAS) غير مضبوطة — هيتبني APK debug بمفتاح مؤقت، وكل نسخة جديدة هتحتاج إلغاء تثبيت القديمة."
+          fi
+
+      - name: Build Android APK
+        working-directory: frontend/android
+        env:
+          ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+        run: |
+          chmod +x gradlew
+          mkdir -p "$GITHUB_WORKSPACE/out"
+          if [ "${{ steps.signing.outputs.mode }}" = "release" ]; then
+            ./gradlew --no-daemon assembleRelease
+            cp app/build/outputs/apk/release/app-release.apk "$GITHUB_WORKSPACE/out/wasla-app.apk"
+          else
+            ./gradlew --no-daemon assembleDebug
+            cp app/build/outputs/apk/debug/app-debug.apk "$GITHUB_WORKSPACE/out/wasla-app.apk"
+          fi
+
+      - name: Verify APK signature and version
+        run: |
+          rm -f "$RUNNER_TEMP/wasla-release.jks"
+          sdk="${ANDROID_HOME:-${ANDROID_SDK_ROOT:-/usr/local/lib/android/sdk}}"
+          echo "Android SDK: $sdk"; ls "$sdk/build-tools" || true
+          apksigner=$(ls "$sdk"/build-tools/*/apksigner 2>/dev/null | sort -V | tail -1)
+          if [ -z "$apksigner" ]; then echo "::error::apksigner غير موجود في $sdk/build-tools"; exit 1; fi
+          "$apksigner" verify --print-certs out/wasla-app.apk > /tmp/certs.txt
+          grep -E 'certificate (DN|SHA-256)' /tmp/certs.txt || cat /tmp/certs.txt
+          aapt=$(ls "$sdk"/build-tools/*/aapt2 "$sdk"/build-tools/*/aapt 2>/dev/null | sort -V | tail -1 || true)
+          if [ -n "$aapt" ]; then "$aapt" dump badging out/wasla-app.apk 2>/dev/null | grep -m1 '^package' || true; fi
+          echo "✓ APK موقّع وصالح (الإصدار $WASLA_VERSION_NAME / $WASLA_VERSION_CODE)"
+
+      - name: Upload APK Artifact
+        uses: actions/upload-artifact@v7
+        with:
+          name: wasla-app-apk
+          path: out/wasla-app.apk
+          if-no-files-found: error
+
+      - name: Publish Direct Download APK to GitHub Releases
+        uses: softprops/action-gh-release@v2
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+        with:
+          tag_name: latest-apk
+          name: "تطبيق وصلة تك للأندرويد (APK)"
+          body: |
+            نسخة تطبيق الأندرويد المحدثة تلقائياً لنظام إدارة فريق وصلة تك.
+            حمّل الملف `wasla-app.apk` من الأسفل وثبّته مباشرة على هاتفك.
+
+            - الإصدار: ${{ env.WASLA_VERSION_NAME }} (build ${{ env.WASLA_VERSION_CODE }})
+            - نوع التوقيع: ${{ steps.signing.outputs.mode }}
+            - الـ Commit: ${{ github.sha }}
+          files: out/wasla-app.apk
+          prerelease: false
+          make_latest: true
+          overwrite_files: true
+
+      - name: Publish APK download URL to job summary
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+        run: |
+          echo "## وصلة تك Android APK" >> "$GITHUB_STEP_SUMMARY"
+          echo "تم نشر النسخة المستقرة بنجاح." >> "$GITHUB_STEP_SUMMARY"
+          echo "[تحميل wasla-app.apk](https://github.com/alf-2006/wasla-platform/releases/download/latest-apk/wasla-app.apk)" >> "$GITHUB_STEP_SUMMARY"

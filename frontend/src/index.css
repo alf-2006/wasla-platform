@@ -1,0 +1,336 @@
+@layer theme, base, components, utilities;
+
+@import "tailwindcss";
+@import "./styles/fonts.css";
+@import "./styles/tokens.css";
+@import "./styles/auth.css" layer(components);
+@import "./styles/tables.css" layer(components);
+@import "./styles/sidebar.css" layer(components);
+@import "./styles/members.css" layer(components);
+@import "./styles/app.css" layer(components);
+@import "./styles/overlays.css" layer(components);
+@import "./styles/primitives.css" layer(components);
+
+@custom-variant dark (&:where(.dark, .dark *, [data-theme="dark"], [data-theme="dark"] *));
+
+@layer components {
+  /* The shell is already built with logical properties. This scoped layer keeps
+     the LTR header controls coherent without touching deliberate dir="ltr"
+     content such as email addresses and code fields. */
+  html[dir="ltr"] .app-header-user {
+    padding-inline: 6px 10px;
+  }
+
+  .language-toggle {
+    display: inline-flex;
+    min-block-size: 44px;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    padding-inline: 11px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    background: var(--card);
+    color: var(--muted-foreground);
+    font-size: 12px;
+    font-weight: 800;
+    cursor: pointer;
+    transition: background-color 180ms var(--ease-standard), border-color 180ms var(--ease-standard), color 180ms var(--ease-standard);
+  }
+
+  .language-toggle:hover {
+    border-color: color-mix(in srgb, var(--primary) 40%, var(--border));
+    background: var(--accent);
+    color: var(--primary-text);
+  }
+
+  .dark .language-toggle:hover,
+  [data-theme="dark"] .language-toggle:hover {
+    color: var(--link);
+  }
+}
+
+@theme inline {
+  --font-sans: var(--brand-font), system-ui, "Segoe UI", Tahoma, sans-serif;
+  --font-display: var(--brand-font), system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", var(--brand-font), ui-monospace, SFMono-Regular, Consolas, monospace;
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-hover: var(--primary-hover);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-subtle-foreground: var(--subtle-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-spark: var(--brand-spark);
+  --color-brand-spark: var(--brand-spark);
+  --color-link: var(--link);
+  --color-destructive: var(--destructive);
+  --color-destructive-fill: var(--destructive-fill);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-success: var(--success);
+  --color-warning: var(--warning);
+  --color-attention: var(--attention);
+  --color-attention-foreground: var(--attention-foreground);
+  --color-attention-soft: var(--attention-soft);
+  --color-attention-soft-foreground: var(--attention-soft-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--focus-ring);
+  --color-inverse: var(--inverse);
+  --color-inverse-foreground: var(--inverse-foreground);
+  --color-sunken: var(--sunken);
+  --color-elevated: var(--elevated);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-status-late-bg: var(--status-late-bg);
+  --color-status-late-fg: var(--status-late-fg);
+  --color-status-late-border: var(--status-late-border);
+  --color-status-review-bg: var(--status-review-bg);
+  --color-status-review-fg: var(--status-review-fg);
+  --color-status-review-border: var(--status-review-border);
+  --color-status-bonus-bg: var(--status-bonus-bg);
+  --color-status-bonus-fg: var(--status-bonus-fg);
+  --color-status-bonus-border: var(--status-bonus-border);
+  --color-status-approved-bg: var(--status-approved-bg);
+  --color-status-approved-fg: var(--status-approved-fg);
+  --color-status-approved-border: var(--status-approved-border);
+  --color-status-changes-bg: var(--status-changes-bg);
+  --color-status-changes-fg: var(--status-changes-fg);
+  --color-status-changes-border: var(--status-changes-border);
+  --color-status-pending-bg: var(--status-pending-bg);
+  --color-status-pending-fg: var(--status-pending-fg);
+  --color-status-pending-border: var(--status-pending-border);
+  --color-rank-gold-bg: var(--rank-gold-bg);
+  --color-rank-gold-fg: var(--rank-gold-fg);
+  --color-rank-silver-bg: var(--rank-silver-bg);
+  --color-rank-silver-fg: var(--rank-silver-fg);
+  --color-rank-bronze-bg: var(--rank-bronze-bg);
+  --color-rank-bronze-fg: var(--rank-bronze-fg);
+
+  --shadow-xs: 0 1px 2px 0 rgb(15 23 42 / 0.06);
+  --shadow-sm: 0 2px 6px -1px rgb(15 23 42 / 0.08), 0 1px 2px rgb(15 23 42 / 0.04);
+  --shadow-md: 0 10px 24px -8px color-mix(in srgb, var(--shadow-ink) 16%, transparent);
+  --shadow-lg: 0 24px 48px -16px color-mix(in srgb, var(--shadow-ink) 24%, transparent);
+  --shadow-brand: 0 8px 20px -6px color-mix(in srgb, var(--primary) 45%, transparent);
+  --shadow-glow-sm: 0 0 0 1px color-mix(in srgb, var(--brand-spark) 35%, transparent), 0 0 16px color-mix(in srgb, var(--brand-spark) 35%, transparent);
+  --shadow-glow-lg: 0 0 48px 4px color-mix(in srgb, var(--brand-spark) 40%, transparent);
+}
+
+@layer base {
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+    letter-spacing: 0;
+  }
+
+  html,
+  body {
+    overflow-x: clip;
+  }
+
+  html {
+    min-width: 320px;
+    font-family: var(--font-sans);
+    text-rendering: optimizeLegibility;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    min-width: 320px;
+    min-height: 100dvh;
+    margin: 0;
+    background: var(--bg);
+    color: var(--foreground);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    line-height: 1.65;
+  }
+
+  #root {
+    overflow-x: clip;
+  }
+
+  button,
+  input,
+  select,
+  textarea {
+    font: inherit;
+    touch-action: manipulation;
+  }
+
+  button,
+  input,
+  select,
+  textarea {
+    min-height: var(--touch);
+  }
+
+  /* مربعات الاختيار والراديو: حد اللمس 44px يُطبَّق على الـ label المحيط وليس
+     على العنصر نفسه — وإلا تمدّد المربع عمودياً (13×44) وانكسر محاذاة الصفوف. */
+  input[type="checkbox"],
+  input[type="radio"] {
+    min-height: 0;
+    min-inline-size: 0;
+    accent-color: var(--primary);
+  }
+
+  input,
+  select,
+  textarea {
+    font-size: 1rem;
+  }
+
+  button {
+    min-inline-size: var(--touch);
+    color: inherit;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  /* Custom Wasla Tech Branded Right Scrollbar */
+  ::-webkit-scrollbar {
+    width: 11px;
+    height: 11px;
+  }
+  ::-webkit-scrollbar-button {
+    display: none;
+    width: 0;
+    height: 0;
+  }
+  ::-webkit-scrollbar-track {
+    background: var(--sunken);
+    border-left: 1px solid var(--border);
+  }
+  ::-webkit-scrollbar-thumb {
+    background: linear-gradient(180deg, var(--primary) 0%, var(--brand-spark) 55%, var(--link) 100%);
+    border-radius: 9999px;
+    border: 2.5px solid var(--sunken);
+    min-height: 48px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: linear-gradient(180deg, var(--brand-spark) 0%, color-mix(in srgb, var(--brand-spark) 70%, #ffffff) 50%, var(--link) 100%);
+    border: 2px solid var(--sunken);
+  }
+  @supports not selector(::-webkit-scrollbar) {
+    html {
+      scrollbar-width: thin;
+      scrollbar-color: var(--brand-spark) var(--sunken);
+    }
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--focus-ring);
+    outline-offset: 2px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      scroll-behavior: auto !important;
+      animation-duration: .01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: .01ms !important;
+    }
+  }
+}
+
+@layer utilities {
+  /* --destructive is the readable text/outline color in dark mode. Keep
+     filled danger controls on the established white-on-red AA pair. */
+  .bg-destructive {
+    background-color: var(--destructive-fill);
+  }
+}
+
+/* Secondary labels */
+.eyebrow {
+  font-size: 0.75rem;
+  line-height: 1.25rem;
+  font-weight: 600;
+  letter-spacing: 0;
+  color: var(--muted-foreground);
+}
+
+/* Stable navigation surface */
+.glass-nav {
+  background: var(--nav-glass);
+}
+
+.nav-dock-ring {
+  position: relative;
+}
+/* Interactive Card Lift */
+.lift {
+  transition:
+    transform 200ms var(--ease-standard),
+    box-shadow 200ms var(--ease-standard),
+    border-color 200ms var(--ease-standard);
+}
+.lift:hover {
+  box-shadow: var(--shadow-sm);
+}
+.dark .lift:hover,
+[data-theme="dark"] .lift:hover {
+  box-shadow: var(--shadow-sm);
+}
+
+/* Brand Field (اسم الكلاس تاريخي) & Dot Grid — تدرج من لون الهوية */
+.violet-field {
+  background: radial-gradient(120% 120% at 80% 0%, var(--ambient-glow-strong) 0%, transparent 55%),
+    linear-gradient(135deg, color-mix(in srgb, var(--primary) 40%, #000000) 0%, color-mix(in srgb, var(--primary) 70%, #000000) 45%, var(--primary) 100%);
+  color: #ffffff;
+}
+.bg-dot-grid {
+  background-image: radial-gradient(var(--grid-line) 1.2px, transparent 1.2px);
+  background-size: 22px 22px;
+}
+
+/* Keep reusable content cards visually quiet and opaque */
+.card-glow {
+  background-image: none;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+
+@keyframes app-scrim-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes app-modal-in {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* أيقونة نجاح التسليم في بوابة الأعضاء */
+@keyframes celebrate-pop {
+  0% { transform: scale(0.6); opacity: 0; }
+  70% { transform: scale(1.08); opacity: 1; }
+  100% { transform: scale(1); }
+}
+
+/*
+ * لون --primary مناسب كخلفية (زر) لكن في الوضع الداكن مايعدّيش AA كنص.
+ * أي استخدام للنص بياخد --primary-text بدل --primary (فاتح في الداكن).
+ */
+.text-primary {
+  color: var(--primary-text);
+}

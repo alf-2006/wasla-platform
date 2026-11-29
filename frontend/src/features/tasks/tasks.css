@@ -1,0 +1,269 @@
+@layer theme, base, components, utilities;
+
+@layer components {
+  .task-assignment-whatsapp p {
+    color: var(--text-2) !important;
+  }
+
+  #page-tasks .tasks-card-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 26rem), 1fr));
+    align-items: start;
+    gap: 1rem;
+  }
+
+  .task-card {
+    container: task-card / inline-size;
+  }
+
+  .task-card footer {
+    min-height: 2.75rem;
+  }
+
+  .task-avatar {
+    display: grid;
+    width: 2.25rem;
+    height: 2.25rem;
+    place-items: center;
+    border: 2px solid var(--surface);
+    border-radius: 9999px;
+    background: var(--primary-soft);
+    color: var(--primary-ink);
+    font-size: 0.7rem;
+    font-weight: 800;
+    line-height: 1;
+  }
+
+  .task-avatar-more {
+    background: var(--surface-2);
+    color: var(--text-2);
+  }
+
+  .task-detail-member-list {
+    display: grid;
+    min-width: 0;
+    gap: 0.75rem;
+  }
+
+  .task-detail-member {
+    min-width: 0;
+  }
+
+  .wasla-overflow-menu .wasla-menu-item {
+    min-height: var(--touch);
+  }
+
+  .task-detail-avatar {
+    display: grid;
+    flex: 0 0 2.5rem;
+    width: 2.5rem;
+    height: 2.5rem;
+    place-items: center;
+    border: 1px solid var(--border);
+    border-radius: 50%;
+    background: var(--surface);
+    color: var(--primary-ink);
+    font-size: 0.75rem;
+    font-weight: 800;
+  }
+
+  .task-member-region {
+    container: task-members / inline-size;
+  }
+
+  .task-member-list {
+    display: grid;
+    min-width: 0;
+    gap: 0.5rem;
+  }
+
+  .task-member-card {
+    display: flex;
+    align-items: center;
+    min-width: 0;
+    gap: 0.75rem;
+    padding: 0.625rem 0.75rem;
+    border: 1px solid var(--border);
+    border-radius: 0.75rem;
+    background: var(--surface-2);
+  }
+
+  .task-member-identity {
+    display: flex;
+    flex: 1 1 0;
+    align-items: center;
+    min-width: 0;
+    gap: 0.5rem;
+  }
+
+  .task-member-avatar {
+    display: grid;
+    flex: 0 0 2rem;
+    width: 2rem;
+    height: 2rem;
+    place-items: center;
+    border: 1px solid var(--border);
+    border-radius: 50%;
+    background: var(--surface);
+    color: var(--text-muted);
+  }
+
+  .task-member-name {
+    min-width: 0;
+    overflow-wrap: anywhere;
+    font-size: 0.875rem;
+    font-weight: 600;
+    line-height: 1.6;
+  }
+
+  .task-member-actions {
+    display: flex;
+    flex: 0 0 10.75rem;
+    align-items: center;
+    min-width: 0;
+    gap: 0.375rem;
+  }
+
+  .task-member-icon-action {
+    display: grid;
+    flex: 0 0 2.75rem;
+    width: 2.75rem;
+    min-height: 2.75rem;
+    place-items: center;
+    border-radius: 0.5rem;
+  }
+
+  .task-member-status-wrap {
+    position: relative;
+    flex: 1 1 0;
+    min-width: 0;
+  }
+
+  .task-member-status,
+  .task-member-approved {
+    width: 100%;
+    min-height: 2.75rem;
+    border-radius: 0.5rem;
+    font-size: 0.75rem;
+    font-weight: 700;
+    line-height: 1.5;
+  }
+
+  .task-member-status {
+    padding-inline: 0.625rem 1.5rem;
+  }
+
+  .task-member-approved {
+    display: flex;
+    flex: 1 1 0;
+    align-items: center;
+    justify-content: center;
+    min-width: 0;
+    gap: 0.25rem;
+    padding: 0.375rem 0.5rem;
+  }
+
+  .task-member-approved > svg {
+    flex-shrink: 0;
+  }
+
+  .task-member-status-indicator {
+    position: absolute;
+    inset-block: 0;
+    inset-inline-end: 0.5rem;
+    display: grid;
+    place-items: center;
+    pointer-events: none;
+  }
+
+  .task-member-icon-action:focus-visible,
+  .task-member-status:focus-visible {
+    outline: 2px solid var(--primary);
+    outline-offset: 2px;
+  }
+
+  @container task-members (max-width: 21rem) {
+    .task-member-card {
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .task-member-identity,
+    .task-member-actions {
+      flex-basis: 100%;
+    }
+  }
+
+  @container task-members (max-width: 13rem) {
+    .task-member-actions {
+      flex-wrap: wrap;
+    }
+
+    .task-member-status-wrap,
+    .task-member-approved {
+      flex-basis: calc(100% - 3.125rem);
+      min-width: min(100%, 7.625rem);
+    }
+  }
+
+  #page-tasks .tasks-table-shell {
+    overflow: visible;
+  }
+
+  #page-tasks .tasks-status-control .wasla-segmented-control {
+    /* صف واحد قابل للتمرير أفقيًا بدل 5 صفوف على 320px */
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+  }
+
+  #page-tasks .tasks-status-control .wasla-segmented-option {
+    min-block-size: 44px;
+  }
+
+  /* شريط الحالات يأخذ عرض خياراته فقط — بلا كتلة رمادية فارغة على الديسكتوب */
+  #page-tasks .tasks-status-control {
+    width: fit-content;
+    max-width: 100%;
+  }
+
+  #page-tasks .tasks-card-grid article > header > .flex-wrap > span:first-child {
+    color: var(--text-2) !important;
+  }
+
+  #page-tasks .task-table-menu-list {
+    max-width: min(18rem, calc(100vw - 2rem));
+  }
+
+  #page-tasks .task-members-details > summary {
+    list-style: none;
+  }
+
+  #page-tasks .task-members-details > summary::-webkit-details-marker {
+    display: none;
+  }
+
+  @media (max-width: 767px) {
+    #page-tasks .tasks-table-actions {
+      align-items: stretch;
+    }
+
+    #page-tasks .task-table-menu {
+      width: 100%;
+    }
+
+    #page-tasks .task-table-menu > button {
+      justify-content: center;
+      width: 100%;
+    }
+
+    #page-tasks .task-table-menu-list {
+      position: static;
+      width: 100%;
+      min-width: 0;
+      max-height: none;
+      margin-block-start: 0.5rem;
+      overflow: visible;
+    }
+  }
+}

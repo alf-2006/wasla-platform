@@ -1,0 +1,264 @@
+:root,
+/* نطاق فاتح معزول — تستخدمه معاينة «إعدادات المنصة» لعرض الوضع الفاتح داخل تطبيق داكن */
+.theme-light-scope {
+  color-scheme: light;
+  --radius: 16px;
+  /* خط الهوية — قابل للتغيير من «إعدادات المنصة» (يُحقن في <style id="platform-theme">) */
+  --brand-font: "Cairo Variable", "Cairo";
+  --font-sans: var(--brand-font), system-ui, "Segoe UI", Tahoma, sans-serif;
+  --font-display: var(--brand-font), system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", var(--brand-font), ui-monospace, SFMono-Regular, Consolas, monospace;
+  --font-latin: "Cairo", "Segoe UI", Tahoma, Arial, sans-serif;
+
+  /* Light Mode Surfaces — الهوية الافتراضية المحايدة (جرافيت)، مطابقة لـ generateTheme(#334155, #64748b, neutral) */
+  --background: #ffffff;
+  --foreground: #0f172a;
+  --card: #ffffff;
+  --card-foreground: #0f172a;
+  --popover: #ffffff;
+  --popover-foreground: #0f172a;
+  --primary: #334155;
+  --primary-hover: #26303f;
+  --primary-foreground: #ffffff;
+  --secondary: #f3f4f6;
+  --secondary-foreground: #0f172a;
+  --muted: #f3f4f6;
+  --muted-foreground: #475569;
+  --subtle-foreground: #5b6779;
+  --accent: #f1f2f3;
+  --accent-foreground: #242e3c;
+  --brand-spark: #64748b;
+  --link: #b2bac5;
+  --link-text: #334155;
+  --destructive: #dc2626;
+  /* أحمر أغمق للنص فوق الخلفية الفاتحة (تباين AA 4.5+) */
+  --destructive-text: #b91c1c;
+  --destructive-fill: #dc2626;
+  --destructive-foreground: #ffffff;
+  --success: #047857;
+  --warning: #b45309;
+  --attention: #fbbf24;
+  --attention-foreground: #0f172a;
+  --attention-soft: #fef3c7;
+  --attention-soft-foreground: #92400e;
+  --border: #e2e8f0;
+  --input: #cbd5e1;
+  --ring: #64748b;
+  --focus-ring: #334155;
+  --inverse: #09090b;
+  --inverse-foreground: #f8fafc;
+  --sunken: #f6f7f9;
+  --elevated: #ffffff;
+
+  /* Brand & Glass Effects — مشتقة من ألوان الهوية (color-mix مع الشفاف = نفس اللون بشفافية) */
+  --glow: color-mix(in srgb, var(--primary) 20%, transparent);
+  --glow-strong: color-mix(in srgb, var(--brand-spark) 35%, transparent);
+  --ambient-glow: color-mix(in srgb, var(--primary) 10%, transparent);
+  --ambient-glow-strong: color-mix(in srgb, var(--brand-spark) 18%, transparent);
+  --grid-line: rgb(15 23 42 / 0.06);
+  --circuit: color-mix(in srgb, var(--primary) 22%, transparent);
+  --nav-glass: #ffffff;
+
+  /* Sidebar Tokens */
+  --sidebar: #ffffff;
+  --sidebar-foreground: #0f172a;
+  --sidebar-primary: #334155;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #f1f2f3;
+  --sidebar-accent-foreground: #242e3c;
+  --sidebar-border: #e2e8f0;
+  --sidebar-ring: #64748b;
+
+  /* Shadows & Motion — الظلال الملونة تتبع ألوان الهوية */
+  --shadow-ink: #435570;
+  --shadow-xs: 0 1px 2px 0 rgb(15 23 42 / 0.06);
+  --shadow-sm: 0 2px 6px -1px rgb(15 23 42 / 0.08), 0 1px 2px rgb(15 23 42 / 0.04);
+  --shadow-md: 0 10px 24px -8px color-mix(in srgb, var(--shadow-ink) 16%, transparent);
+  --shadow-lg: 0 24px 48px -16px color-mix(in srgb, var(--shadow-ink) 24%, transparent);
+  --shadow-brand: 0 8px 20px -6px color-mix(in srgb, var(--primary) 45%, transparent);
+  --shadow-glow-sm: 0 0 0 1px color-mix(in srgb, var(--brand-spark) 35%, transparent), 0 0 16px color-mix(in srgb, var(--brand-spark) 35%, transparent);
+  --shadow-glow-lg: 0 0 48px 4px color-mix(in srgb, var(--brand-spark) 40%, transparent);
+  --ease-standard: cubic-bezier(0.2, 0, 0, 1);
+
+  /* Semantic & Legacy Aliases (Zero Regression + WCAG AA) */
+  --primary-soft: var(--accent);
+  --primary-ink: var(--accent-foreground);
+  --on-primary: var(--primary-foreground);
+  /* لون --primary لما يُستخدم كنص: في الداكن بيتفتّح عشان يعدّي AA */
+  --primary-text: var(--primary);
+  --danger: var(--destructive);
+  --info: #06b6d4;
+  --bg: var(--sunken);
+  --surface: var(--card);
+  --surface-2: var(--sunken);
+  --bg-elevated: var(--elevated);
+  --card-hover: #f8fafc;
+  --text: var(--foreground);
+  --text-2: #334155;
+  --text-secondary: var(--muted-foreground);
+  --text-muted: var(--subtle-foreground);
+  --text-inverse: var(--primary-foreground);
+
+  /*
+   * Semantic status tokens: use each status' -bg with its -fg for text and
+   * -border for a 3:1 UI boundary. Every foreground/background pair is AA.
+   * Rank tokens intentionally use dark ink rather than white on amber/slate.
+   */
+  --status-late-bg: #fee2e2;
+  --status-late-fg: #991b1b;
+  --status-late-border: #dc2626;
+  --status-review-bg: #fef3c7;
+  --status-review-fg: #92400e;
+  --status-review-border: #b45309;
+  --status-bonus-bg: #ede9fe;
+  --status-bonus-fg: #5b21b6;
+  --status-bonus-border: #7c3aed;
+  --status-approved-bg: #dcfce7;
+  --status-approved-fg: #166534;
+  --status-approved-border: #16a34a;
+  --status-changes-bg: #ffedd5;
+  --status-changes-fg: #9a3412;
+  --status-changes-border: #ea580c;
+  --status-pending-bg: #f1f5f9;
+  --status-pending-fg: #334155;
+  --status-pending-border: #64748b;
+  --rank-gold-bg: #fef3c7;
+  --rank-gold-fg: #854d0e;
+  --rank-silver-bg: #e2e8f0;
+  --rank-silver-fg: #334155;
+  --rank-bronze-bg: #ffedd5;
+  --rank-bronze-fg: #7c2d12;
+
+  /* Layout & Sizing */
+  --touch: 44px;
+  --header-h: 76px;
+  --bottom-nav-h: 72px;
+  --sidebar-w: 256px;
+  --sidebar-rail-w: 84px;
+  --content-max: 1440px;
+  --radius-xs: 8px;
+  --radius-sm: 12px;
+  --radius-lg: 20px;
+  --radius-full: 9999px;
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+  --fs-xs: 0.75rem;
+  --fs-sm: 0.875rem;
+  --fs-base: 1rem;
+  --fs-lg: clamp(1.125rem, 1rem + 0.5vw, 1.25rem);
+  --fs-xl: clamp(1.25rem, 1.1rem + 0.8vw, 1.625rem);
+  --fs-2xl: clamp(1.5rem, 1.2rem + 1.4vw, 2rem);
+  --z-sticky: 40;
+  --z-sidebar: 50;
+  --z-bottom-nav: 70;
+  --z-modal: 150;
+  --z-toast: 300;
+}
+
+.dark,
+[data-theme="dark"] {
+  color-scheme: dark;
+  /* Neutral Dark Mode Surfaces (Graphite) — مولّدة من generateTheme(#334155, #64748b, neutral) */
+  --background: #09090b;
+  --foreground: #f8fafc;
+  --card: #141417;
+  --card-foreground: #f8fafc;
+  --popover: #1f1f24;
+  --popover-foreground: #f8fafc;
+  --primary: #4a5e7b;
+  --primary-hover: #3f4f68;
+  --primary-foreground: #ffffff;
+  --secondary: #1f1f24;
+  --secondary-foreground: #f8fafc;
+  --muted: #141417;
+  --muted-foreground: #94a3b8;
+  --subtle-foreground: #94a3b8;
+  --accent: #1a1d23;
+  --accent-foreground: #adb3bb;
+  --brand-spark: #64748b;
+  --link: #b2bac5;
+  --link-text: #b2bac5;
+  --destructive: #f87171;
+  --destructive-text: #fca5a5;
+  --destructive-fill: #dc2626;
+  --destructive-foreground: #ffffff;
+  --success: #34d399;
+  --warning: #fbbf24;
+  --attention: #fbbf24;
+  --attention-foreground: #09090b;
+  --attention-soft: rgb(251 191 36 / 0.14);
+  --attention-soft-foreground: #fde68a;
+  --border: rgb(255 255 255 / 0.08);
+  --input: rgb(255 255 255 / 0.14);
+  --ring: #64748b;
+  --focus-ring: #cbd5e1;
+  --inverse: #ffffff;
+  --inverse-foreground: #09090b;
+  --sunken: #0c0c0f;
+  --elevated: #1a1a1f;
+
+  --glow: color-mix(in srgb, var(--primary) 32%, transparent);
+  --glow-strong: color-mix(in srgb, var(--brand-spark) 55%, transparent);
+  --ambient-glow: color-mix(in srgb, var(--primary) 16%, transparent);
+  --ambient-glow-strong: color-mix(in srgb, var(--brand-spark) 28%, transparent);
+  --grid-line: rgb(255 255 255 / 0.05);
+  --circuit: color-mix(in srgb, var(--brand-spark) 32%, transparent);
+  --nav-glass: #09090b;
+
+  --sidebar: #141417;
+  --sidebar-foreground: #f8fafc;
+  --sidebar-primary: #4a5e7b;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #1a1d23;
+  --sidebar-accent-foreground: #adb3bb;
+  --sidebar-border: rgb(255 255 255 / 0.08);
+  --sidebar-ring: #64748b;
+
+  /* Semantic & Legacy Aliases (Dark) */
+  --primary-soft: var(--accent);
+  --primary-ink: var(--accent-foreground);
+  --on-primary: var(--primary-foreground);
+  --primary-text: var(--link-text);
+  --danger: var(--destructive);
+  --bg: var(--background);
+  --surface: var(--card);
+  --surface-2: var(--secondary);
+  --bg-elevated: var(--elevated);
+  --card-hover: #1f1f24;
+  --text: var(--foreground);
+  --text-2: #e2e8f0;
+  --text-secondary: #cbd5e1;
+  --text-muted: var(--muted-foreground);
+  --text-inverse: #09090b;
+
+  /* Semantic status and rank tokens: dark surfaces keep both text and borders AA. */
+  --status-late-bg: #450a0a;
+  --status-late-fg: #fecaca;
+  --status-late-border: #f87171;
+  --status-review-bg: #451a03;
+  --status-review-fg: #fde68a;
+  --status-review-border: #fbbf24;
+  --status-bonus-bg: #2e1065;
+  --status-bonus-fg: #ddd6fe;
+  --status-bonus-border: #a78bfa;
+  --status-approved-bg: #052e16;
+  --status-approved-fg: #bbf7d0;
+  --status-approved-border: #4ade80;
+  --status-changes-bg: #431407;
+  --status-changes-fg: #fed7aa;
+  --status-changes-border: #fb923c;
+  --status-pending-bg: #1e293b;
+  --status-pending-fg: #e2e8f0;
+  --status-pending-border: #94a3b8;
+  --rank-gold-bg: #422006;
+  --rank-gold-fg: #fde68a;
+  --rank-silver-bg: #334155;
+  --rank-silver-fg: #f1f5f9;
+  --rank-bronze-bg: #431407;
+  --rank-bronze-fg: #fed7aa;
+}

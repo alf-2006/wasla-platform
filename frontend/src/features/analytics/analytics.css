@@ -1,0 +1,27 @@
+/* الحروف العربية متصلة: تباعد الأحرف وتكبيرها في رؤوس الجداول يفكّك الكلمة. */
+:dir(rtl) .analytics-table th,
+:dir(rtl) .analytics-table td::before {
+  font-family: inherit;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+/* عند تحوّل الجدول لكروت على الموبايل لا نسمح بعرض أدنى يتجاوز الشاشة. */
+.analytics-table {
+  max-inline-size: 100%;
+}
+
+/* تلميح الرسم يحترم ألوان الثيم (الخلفية/الحدود من الـ tokens). */
+.analytics-page .recharts-tooltip-wrapper {
+  max-inline-size: min(18rem, calc(100vw - 2rem));
+}
+
+.analytics-page .recharts-default-tooltip {
+  background: var(--card) !important;
+  border-color: var(--border) !important;
+  color: var(--text) !important;
+}
+
+.analytics-page .recharts-legend-item-text {
+  color: var(--text-2) !important;
+}
