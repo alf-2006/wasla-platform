@@ -20,9 +20,9 @@ test('FEATURE 1 - AUTH: Email validation logic strictly accepts valid emails and
   
   // Valid emails
   assert.equal(emailRegex.test('admin@wasla.com'), true);
-  assert.equal(emailRegex.test('maryamelshirbeny629@gmail.com'), true);
+  assert.equal(emailRegex.test('member.demo@wasla.example'), true);
   assert.equal(emailRegex.test('user.name+tag@sub.domain.co'), true);
-  assert.equal(emailRegex.test('ahmedromu4@gmail.com'), true);
+  assert.equal(emailRegex.test('owner.demo@wasla.example'), true);
 
   // Invalid emails
   assert.equal(emailRegex.test(''), false);

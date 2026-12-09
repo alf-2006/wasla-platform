@@ -107,7 +107,7 @@ try {
   });
 
   await asyncCheck('Real-time validation note clears upon entering valid email format', async () => {
-    await page.fill('#admin-email', 'ahmedromu4@gmail.com');
+    await page.fill('#admin-email', 'owner.demo@wasla.example');
     const note = await page.$('[role="note"]');
     assert.equal(note, null, 'Validation note must disappear for valid email');
   });
@@ -156,7 +156,7 @@ try {
   // This executes the REAL frontend compiled bundle with all real React state and DOM rendering!
   const mockUser = {
     id: '00000000-0000-0000-0000-000000000001',
-    email: 'ahmedromu4@gmail.com',
+    email: 'owner.demo@wasla.example',
     app_metadata: { provider: 'email', providers: ['email'] },
     user_metadata: {},
     aud: 'authenticated',
@@ -175,7 +175,7 @@ try {
   const mockAdminAccounts = [
     {
       user_id: '00000000-0000-0000-0000-000000000001',
-      email: 'ahmedromu4@gmail.com',
+      email: 'owner.demo@wasla.example',
       role: 'owner',
       permissions: {
         dashboard: true,
@@ -208,7 +208,7 @@ try {
         is_admin: true,
         is_owner: true,
         role: 'owner',
-        email: 'ahmedromu4@gmail.com',
+        email: 'owner.demo@wasla.example',
         permissions: {
           dashboard: true,
           members: true,
