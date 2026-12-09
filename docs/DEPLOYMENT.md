@@ -40,7 +40,24 @@ Do not use production credentials while developing. Copy [`.env.example`](../.en
 5. For local development, use the repository's local Supabase configuration and seed only a disposable local database. Never run a reset against production.
 6. Verify the resulting Auth, RLS, RPC, Storage, and migration state with the Supabase dashboard/CLI before pointing a deployment at the project.
 
-## 2. Deploy Edge Functions and secrets
+## 2. Create the first owner account
+
+A freshly migrated database has no admin accounts, and admin sign-in checks `public.admin_accounts` after Supabase Auth succeeds — so nobody can sign in to `/admin/login` until the first owner exists. Create it once, immediately after the migrations:
+
+1. In the Supabase dashboard, open **Authentication → Users → Add user** and create the owner's email/password user. Enable **Auto Confirm User** (or confirm the email afterwards) so the account can sign in, and use a strong, unique password.
+2. Copy the new user's **UUID** from the users list.
+3. Open the **SQL Editor** and run:
+
+   ```sql
+   select public.provision_initial_system_owner('<OWNER_USER_UUID>');
+   ```
+
+   The SQL Editor runs as the `postgres` role, which is the only role allowed to execute this bootstrap function: it is revoked from `anon`, `authenticated`, and `service_role`, so it cannot be called through the API. A successful run returns `true` and inserts the owner row with full permissions. The bootstrap is one-time by design — it fails with `OWNER_ALREADY_EXISTS` once an owner exists, and with `USER_NOT_FOUND` if the UUID does not belong to an Auth user.
+4. Sign in at `/admin/login` with the owner's email and password. From the admin workspace, the owner can then invite additional admins (the `admin-invite` Edge Function from the next step must be deployed first) and add team members.
+
+Local development does not need this step: `supabase/seed.sql` already creates a demo owner for the disposable local database (see [DATABASE.md](DATABASE.md)). Never seed a production project with the demo accounts.
+
+## 3. Deploy Edge Functions and secrets
 
 The functions currently live under `backend/supabase/functions/`:
 
@@ -92,7 +109,7 @@ npx supabase secrets set \
 
 Add the remaining provider-specific values in the same command or through the Supabase dashboard. Rotate any secret that has been exposed.
 
-## 3. Deploy the web app to Vercel
+## 4. Deploy the web app to Vercel
 
 1. Import the repository into Vercel and set **Root Directory** to `frontend`.
 2. Use `npm run build` as the build command and `dist` as the output directory. The checked-in `frontend/vercel.json` supplies the SPA rewrite, security headers, and no-store rules for `/admin` and `/portal`.
@@ -109,7 +126,7 @@ Add the remaining provider-specific values in the same command or through the Su
 
 The browser anon key is expected to be visible. PostgreSQL RLS, RPC authorization, and Edge Function checks—not key secrecy—protect data.
 
-## 4. Optional WhatsApp QR bridge on Railway
+## 5. Optional WhatsApp QR bridge on Railway
 
 Use the bridge only when a WhatsApp Web/QR session is required. For WhatsApp Cloud API, use the `whatsapp-tasks` Edge Function instead.
 
@@ -127,7 +144,7 @@ Use the bridge only when a WhatsApp Web/QR session is required. For WhatsApp Clo
 5. Set `VITE_WHATSAPP_BRIDGE_URL` in Vercel to the bridge's HTTPS URL and include the Vercel origin in `WHATSAPP_BRIDGE_ORIGINS`.
 6. Check the bridge health/diagnostics and test a non-production recipient before enabling operational sends.
 
-## 5. Build and release Android
+## 6. Build and release Android
 
 The Capacitor project is in `frontend/android`. For a local debug APK, install Android/JDK prerequisites and run:
 

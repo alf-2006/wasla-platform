@@ -88,6 +88,8 @@ npm run ux:guard
 
 متحطّش `SUPABASE_SERVICE_ROLE_KEY` أو `VAPID_PRIVATE_KEY` أو `GROQ_API_KEY` أو أي سر خادم في متغير يبدأ بـ `VITE_`. كل تعليمات Edge Functions وVercel والجسر وAndroid موجودة في [DEPLOYMENT.md](docs/DEPLOYMENT.md).
 
+مشروع Supabase جديد محتاج كمان أول حساب مالك قبل ما أي حد يقدر يدخل على `/admin/login`: اعمل مستخدم Auth للمالك، وبعدين شغّل خطوة التهيئة مرة واحدة من SQL Editor — الخطوة 2 في [DEPLOYMENT.md](docs/DEPLOYMENT.md#2-create-the-first-owner-account).
+
 ## التخصيص
 
 مالك النظام يقدر يغيّر هوية المنصة من `/admin/settings` بعد تطبيق هجرة تخصيص المنصة. أصول الـ build والافتراضيات ممكن تتحط في `frontend/branding/<pack-name>` وتتحدد بـ `BRAND_PACK=<pack-name>`؛ الحزمة ممكن تحتوي أيقونات وmanifest ولوجوهات و`brand.json` اختياري بيتراجع قبل الاستخدام. إعدادات التشغيل تفضل مصدر الحقيقة للخادم وEdge Functions.
