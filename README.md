@@ -7,6 +7,8 @@
 
 > **Admin وصلة** is an Arabic-first, bilingual team-management platform for volunteer and student teams: an admin workspace, a member portal, a PWA, and an optional Capacitor Android app.
 
+**Full credit for this project goes to the [Wasla Tech](https://waslatech.tech) team** — they conceived, designed, and built it. This repository is their official open-source release.
+
 [العربية](README.ar.md)
 
 ![Admin dashboard in Arabic](docs/screenshots/dashboard-ar.png)
@@ -110,4 +112,8 @@ Do not report secrets, personal data, or production access details in public iss
 
 ## License and attribution
 
-This project is licensed under the [MIT License](LICENSE) and is maintained by **Ahmed Eid (ALF)**. The original project was designed and developed by **Wasla Tech**: [waslatech.tech](https://waslatech.tech). Keep the attribution and repository link in [docs/ATTRIBUTION.md](docs/ATTRIBUTION.md) when redistributing or modifying the official repository.
+This project is licensed under the [MIT License](LICENSE).
+
+**All credit belongs to the [Wasla Tech](https://waslatech.tech) team.** Admin وصلة is their project: they came up with the idea, designed the experience, and built the platform end to end — the admin workspace, the member portal, the database and security model, and the Android app. This repository is the team's official open-source release, maintained by Ahmed Eid (ALF) on the team's behalf.
+
+If you use, redistribute, or build on this project, please keep the Wasla Tech attribution and repository link from [docs/ATTRIBUTION.md](docs/ATTRIBUTION.md) intact — the credit is theirs.
