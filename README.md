@@ -88,6 +88,8 @@ For a Vercel deployment, set the project root to `frontend`, use the existing `n
 
 Never put `SUPABASE_SERVICE_ROLE_KEY`, `VAPID_PRIVATE_KEY`, `GROQ_API_KEY`, or other server secrets in a `VITE_*` variable. Full Edge Function, Vercel, bridge, and Android deployment instructions are in [DEPLOYMENT.md](docs/DEPLOYMENT.md).
 
+A fresh Supabase project also needs its first owner account before anyone can sign in to `/admin/login`: create the owner's Auth user, then run the one-time bootstrap from the SQL Editor — step 2 in [DEPLOYMENT.md](docs/DEPLOYMENT.md#2-create-the-first-owner-account).
+
 ## Customization
 
 Owners can change the live platform identity from `/admin/settings` after the platform-customization migration is applied. Build-time assets and defaults can be supplied through `frontend/branding/<pack-name>` and selected with `BRAND_PACK=<pack-name>`; the pack can contain icons, a manifest, logos, and an optional validated `brand.json`. Runtime settings remain the source of truth for the server and Edge Functions.
